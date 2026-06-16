@@ -1,0 +1,2021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+  ══════════════════════════════════════════════════════════════════
+  SAHIL · PERSONAL SITE — single self-contained file, deploy as-is
+  THE ROMAN FORUM — terracotta & marble, every project a monument
+  ══════════════════════════════════════════════════════════════════
+  BEFORE DEPLOYING, find & replace:
+    1. __SITE_URL__         → final deployed URL, no trailing slash
+    2. __RESUME_PDF_URL__   → hosted résumé PDF link (2 buttons)
+    3. __OG_IMAGE_URL__     → absolute URL of a 1200×630 preview image
+  ══════════════════════════════════════════════════════════════════
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahil — Agentic-AI &amp; Full-Stack Engineer · Codeforces Expert</title>
+<meta name="description" content="SWE intern at Visa's Special Projects Group building agentic-AI pipelines. Codeforces Expert (max 1749) · Rank 1 in DSA at IIIT-Delhi. Agentic systems, applied ML, production full-stack.">
+<meta name="author" content="Sahil">
+<link rel="canonical" href="__SITE_URL__/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:site_name" content="Sahil">
+<meta property="og:title" content="Sahil — Agentic-AI &amp; Full-Stack Engineer">
+<meta property="og:description" content="SWE intern at Visa SPG building agentic-AI pipelines. Codeforces Expert (max 1749) · Rank 1 in DSA at IIIT-Delhi.">
+<meta property="og:image" content="__OG_IMAGE_URL__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sahil — agentic-AI and full-stack engineer, Codeforces Expert">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sahil — Agentic-AI &amp; Full-Stack Engineer">
+<meta name="twitter:description" content="SWE intern at Visa SPG building agentic-AI pipelines. Codeforces Expert (max 1749) · Rank 1 in DSA at IIIT-Delhi.">
+<meta name="twitter:image" content="__OG_IMAGE_URL__">
+<meta name="twitter:image:alt" content="Sahil — agentic-AI and full-stack engineer, Codeforces Expert">
+
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3E9DB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FCF8F0'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='900' fill='%231D5BFF' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;100,700;125,800;125,900&family=Fragment+Mono&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sahil",
+  "url": "__SITE_URL__/",
+  "email": "mailto:sahil23461@iiitd.ac.in",
+  "jobTitle": "SWE Intern, Special Projects Group",
+  "worksFor": { "@type": "Organization", "name": "Visa" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "IIIT-Delhi" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+  "sameAs": [
+    "https://linkedin.com/in/sahil-nain",
+    "https://github.com/iamSahilNain",
+    "https://codeforces.com/profile/sahilnain2004"
+  ]
+}
+</script>
+
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function () {
+  if (!window.__siteBooted) document.documentElement.classList.remove('js');
+}, 3000);
+</script>
+
+<style>
+/* ─────────────────────────────────────────────────────────
+   THE ROMAN FORUM — pale-orange flagstone streets, marble
+   monuments under terracotta roofs, one blue via sacra
+   threading eleven stops. Every project is a building whose
+   architecture narrates the work. Archivo + Fragment Mono.
+   ───────────────────────────────────────────────────────── */
+:root{
+  --bg:#F3E9DB;
+  --card:#FCF8F0;
+  --ink:#231A12;
+  --sub:#564A3C;
+  --faint:#8B7D6B;
+  --meta:#6E6151;
+  --line:#E6D7C2;
+  --line2:#CFB99C;
+  --stone:#E0D2BC;
+  --blue:#1D5BFF;
+  --blue-t:#1646D9;
+  --terra:#C26744;
+  --terra-t:#A8502F;
+  --gold:#C49A3C;
+  --glow:rgba(29,91,255,.14);
+  --disp:'Archivo',system-ui,sans-serif;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Fragment Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:light;background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1rem/1.66 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+.bgfill{position:fixed;inset:0;z-index:-2;background:var(--bg)}
+.bgfill::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(var(--stone) .5px, transparent .5px),
+    linear-gradient(90deg, var(--stone) .5px, transparent .5px);
+  background-size:48px 48px, 48px 48px, 12px 12px, 12px 12px;
+  opacity:.3;
+}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+
+.js [data-an]{opacity:0;visibility:hidden;transform:translateY(26px)}
+.js .hero h1{opacity:0;visibility:hidden}
+.js #gl{opacity:0}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:120;
+  background:var(--blue);color:#fff;
+  font:400 .78rem/1 var(--mono);letter-spacing:.06em;
+  padding:12px 16px;text-decoration:none;
+}
+.skip:focus{left:0}
+
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4.5vw,40px)}
+
+#gl{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.mapFallback{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7}
+.mapFallback svg{width:100%;height:100%;display:block}
+
+#curGlow,#curDot{position:fixed;left:0;top:0;z-index:80;pointer-events:none;border-radius:50%;
+  transform:translate(-200px,-200px);will-change:transform}
+#curGlow{width:150px;height:150px;margin:-75px 0 0 -75px;
+  background:radial-gradient(circle, var(--glow) 0%, rgba(29,91,255,.07) 42%, rgba(29,91,255,0) 70%)}
+#curDot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--blue)}
+#curLabel{
+  position:fixed;left:0;top:0;z-index:81;pointer-events:none;
+  transform:translate(-200px,-200px);will-change:transform;
+  font:400 .58rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:var(--ink);padding:7px 9px;border-radius:4px;
+  white-space:nowrap;opacity:0;
+}
+@media (hover:none),(pointer:coarse){#curGlow,#curDot,#curLabel{display:none}}
+
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(243,233,219,.85);
+  border-bottom:1px solid var(--line);
+}
+@supports (backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px)){
+  header{background:rgba(243,233,219,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+.nav{
+  max-width:1240px;margin:0 auto;
+  padding:13px clamp(18px,4.5vw,40px);
+  display:flex;align-items:center;gap:18px;
+}
+.logo{
+  font:800 .95rem/1 var(--disp);font-stretch:125%;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;margin-right:auto;
+}
+.logo b{color:var(--blue);font-weight:800}
+#chap{font:400 .58rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+@media (max-width:900px){#chap{display:none}}
+.clock{font:400 .58rem/1 var(--mono);letter-spacing:.12em;color:var(--faint);white-space:nowrap}
+@media (max-width:640px){.clock{display:none}}
+.nav ul{display:flex;gap:clamp(13px,2.4vw,24px);list-style:none;flex-wrap:wrap}
+.nav ul a{
+  font:400 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sub);text-decoration:none;padding:6px 1px;
+}
+.nav ul a:hover{color:var(--blue-t);text-decoration:underline;text-underline-offset:5px}
+
+#rail{position:fixed;left:clamp(10px,2vw,24px);top:50%;transform:translateY(-50%);z-index:55;
+  display:flex;flex-direction:column;align-items:center;gap:0}
+#rail .seg{width:2px;height:22px;background:var(--line2)}
+#rail .stopdot{
+  width:11px;height:11px;border-radius:50%;border:2px solid var(--line2);
+  background:#fff;cursor:pointer;padding:0;display:block;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+#rail .stopdot.on{border-color:var(--blue);background:var(--blue);transform:scale(1.25)}
+#rail .stopdot.done{border-color:var(--blue);background:#fff}
+@media (max-width:880px){#rail{display:none}}
+
+#routehud{
+  position:fixed;left:clamp(16px,3vw,32px);bottom:14px;z-index:55;
+  font:400 .58rem/1.8 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);pointer-events:none;opacity:0;visibility:hidden;
+}
+#routehud b{color:var(--blue-t);font-weight:400}
+@media (max-width:700px){#routehud{display:none}}
+#pwrap{position:fixed;left:0;right:0;bottom:0;height:2px;z-index:56;background:rgba(35,26,18,.08)}
+#pbar{height:100%;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
+
+main{position:relative;z-index:2}
+
+.hero{
+  position:relative;
+  min-height:100vh;min-height:max(640px,100svh);
+  display:flex;flex-direction:column;
+  padding-top:clamp(96px,14vh,170px);
+  padding-bottom:24px;
+}
+.eyebrow{
+  font:400 .62rem/1.6 var(--mono);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--sub);
+}
+.eyebrow b{color:var(--blue-t);font-weight:400}
+.hero h1{
+  margin-top:12px;
+  font:900 clamp(3.4rem,12.5vw,9.2rem)/0.92 var(--disp);
+  font-stretch:125%;
+  letter-spacing:-.015em;text-transform:uppercase;color:var(--ink);
+}
+.h1line{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.ch{display:inline-block;will-change:transform}
+.tagline{
+  margin-top:clamp(14px,2.2vw,22px);
+  font:500 clamp(1.16rem,2.7vw,1.62rem)/1.42 var(--sans);
+  letter-spacing:-.01em;max-width:34ch;color:var(--ink);
+}
+.tagline em{font-style:italic;color:var(--blue-t)}
+
+.minicard{
+  position:relative;margin-top:clamp(24px,3.4vw,36px);
+  background-image:
+    linear-gradient(rgba(214,196,170,.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214,196,170,.5) 1px, transparent 1px);
+  background-size:24px 24px;
+  background-color:var(--card);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 22px 50px -28px rgba(60,40,20,.26), 0 1px 0 var(--stone) inset;
+  padding:20px 22px 18px;max-width:620px;display:grid;gap:12px;
+}
+.minicard::before{
+  content:"Status";position:absolute;top:-9px;left:14px;
+  background:var(--bg);padding:2px 9px;border-radius:3px;
+  font:400 .56rem/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--blue-t);
+}
+.minicard>div{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:baseline}
+.minicard dt{font:400 .58rem/1.9 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue-t)}
+.minicard dd{font-size:.94rem;line-height:1.6;color:var(--sub)}
+.minicard dd strong{color:var(--ink);font-weight:600}
+.dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--blue);margin-right:9px;position:relative;top:-1px;
+}
+@media (prefers-reduced-motion:no-preference){
+  .dot{animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(29,91,255,.32)}
+    50%{box-shadow:0 0 0 6px rgba(29,91,255,0)}
+  }
+}
+@media (max-width:420px){.minicard>div{grid-template-columns:1fr;gap:3px}}
+
+.cta{margin-top:clamp(22px,3.2vw,32px);display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font:400 .64rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;
+  padding:13px 17px;border:1px solid var(--line2);border-radius:8px;
+  background:var(--card);
+  transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease;
+  will-change:transform;
+}
+.btn:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;
+  box-shadow:0 10px 24px -10px rgba(29,91,255,.55)}
+.btn.primary:hover{background:#0E47E8;border-color:#0E47E8}
+.btn svg{width:14px;height:14px;flex:none}
+
+.hero-foot{
+  margin-top:auto;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
+  padding-top:clamp(26px,5vh,48px);
+}
+.figchip{
+  font:400 .58rem/1.85 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--faint);max-width:54ch;
+  border-left:2px solid var(--blue);padding-left:12px;
+}
+.figchip b{color:var(--blue-t);font-weight:400}
+.scrollcue{
+  font:400 .58rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--faint);display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+}
+.scrollcue svg{width:11px;height:14px;stroke:var(--blue)}
+@media (max-width:560px){.scrollcue{display:none}}
+
+.stop{
+  position:relative;
+  min-height:100vh;min-height:max(620px,100svh);
+  display:flex;align-items:center;
+  padding:90px 0 60px;
+}
+.srow{width:100%;display:flex}
+.stop.side-r .srow{justify-content:flex-end}
+
+.card{
+  background-color:var(--card);
+  background-image:
+    linear-gradient(rgba(214,196,170,.45) 1px,transparent 1px),
+    linear-gradient(90deg, rgba(214,196,170,.45) 1px,transparent 1px);
+  background-size:32px 32px;
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 30px 70px -34px rgba(60,40,20,.28), 0 1px 0 rgba(255,255,255,.9) inset;
+  padding:clamp(22px,3vw,30px);
+  width:min(560px,100%);
+  position:relative;
+}
+.card.wide{width:min(620px,100%)}
+.stopline{
+  display:flex;align-items:center;gap:10px;
+  font:400 .56rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--blue-t);margin-bottom:14px;
+}
+.stopline::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+.stopline .nx{margin-left:auto;color:var(--faint);letter-spacing:.14em}
+.card h2{
+  font:800 clamp(1.5rem,3.4vw,2.1rem)/1.05 var(--disp);font-stretch:125%;
+  letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);
+}
+.card .venue{
+  display:flex;align-items:center;gap:8px;margin:14px 0 7px;
+  font:400 .54rem/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terra-t);
+}
+.card .venue::before{
+  content:"";width:7px;height:7px;flex:none;
+  background:var(--terra);
+  /* a small monument: a marble block under a terracotta pediment */
+  clip-path:polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+}
+.card .org{
+  display:block;margin-top:5px;
+  font:500 .74rem/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--terra-t);
+}
+.ebadge{
+  display:inline-block;margin-top:12px;
+  font:400 .54rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--blue-t);border:1px solid rgba(29,91,255,.4);border-radius:4px;
+  padding:4px 7px;white-space:nowrap;
+}
+.ebadge.alt{color:var(--terra-t);border-color:rgba(168,80,47,.45)}
+.esum{margin-top:13px;font-size:.99rem;line-height:1.66;color:var(--ink)}
+.edet{margin-top:8px;font-size:.92rem;line-height:1.7;color:var(--sub)}
+.ebul{margin-top:10px;list-style:none;display:grid;gap:7px}
+.ebul li{position:relative;padding-left:20px;font-size:.92rem;line-height:1.66;color:var(--sub)}
+.ebul li::before{content:"—";position:absolute;left:0;color:var(--blue);font:400 .85em/1.9 var(--mono)}
+.ttags{
+  margin-top:15px;
+  font:400 .58rem/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--meta);
+}
+
+/* the metaphor track — every building's story, kept apart from the work */
+.lore{
+  display:block;position:relative;
+  margin-top:20px;padding-top:15px;
+  border-top:1px solid var(--line);
+  font:400 .82rem/1.62 var(--sans);font-style:italic;letter-spacing:.005em;
+  color:var(--faint);
+}
+.lore::before{
+  content:"On the forum";display:block;margin-bottom:6px;
+  font:400 .5rem/1.4 var(--mono);font-style:normal;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--terra-t);opacity:.85;
+}
+@media (hover:none),(pointer:coarse){
+  /* on touch the scene is smaller; keep the lore but make it quieter still */
+  .lore{color:var(--faint)}
+}
+.elinks{margin-top:13px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.elink{
+  font:400 .66rem/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--blue-t);text-decoration:underline;text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+.elink:hover{color:var(--blue)}
+.elink .ar{display:inline-block;transition:transform .18s ease}
+.elink:hover .ar{transform:translate(3px,-3px)}
+.enote{font:400 .6rem/1.7 var(--mono);letter-spacing:.08em;color:var(--faint)}
+
+.copy{display:grid;gap:13px;margin-top:14px}
+.copy p{font-size:.97rem;line-height:1.76;color:var(--sub)}
+.copy strong{color:var(--ink);font-weight:600}
+.dtab{display:grid;margin-top:12px}
+.dtab>div{
+  display:grid;grid-template-columns:1fr;gap:3px 22px;
+  padding:13px 2px;border-top:1px solid var(--line);
+}
+.dtab>div:first-child{border-top:0;padding-top:4px}
+@media (min-width:560px){.dtab>div{grid-template-columns:175px minmax(0,1fr)}}
+.dtab dt{font:400 .56rem/2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue-t)}
+.dtab dd{font-size:.93rem;line-height:1.66;color:var(--sub)}
+.dtab dd strong{color:var(--ink);font-weight:600}
+.dtab dd .count{color:var(--blue-t)}
+
+.lead{margin-top:14px;font:500 clamp(1.05rem,2.2vw,1.3rem)/1.5 var(--sans);color:var(--ink)}
+.email{
+  display:inline-block;margin-top:18px;
+  font:400 clamp(.95rem,2.8vw,1.3rem)/1.4 var(--mono);
+  color:var(--blue-t);text-decoration:underline;text-underline-offset:6px;
+  text-decoration-thickness:2px;text-decoration-color:var(--blue);
+  word-break:break-all;
+}
+.email:hover{color:var(--blue)}
+.rest{
+  margin-top:18px;
+  font:400 .58rem/1.8 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--faint);
+}
+
+footer{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(243,233,219,.85);
+  padding:24px 0 44px}
+.foot{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:8px 24px;flex-wrap:wrap;
+  font:400 .56rem/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);
+}
+</style>
+</head>
+
+<body id="top">
+<div class="bgfill" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="mapFallback" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <rect width="1200" height="800" fill="#F3E9DB"/>
+    <g fill="#FCF8F0" stroke="#E0D0B8">
+      <rect x="180" y="540" width="120" height="80" rx="3"/>
+      <rect x="420" y="380" width="90" height="140" rx="3"/>
+      <rect x="700" y="470" width="150" height="90" rx="3"/>
+      <rect x="900" y="240" width="100" height="100" rx="3"/>
+    </g>
+    <path d="M80 720 C 260 660, 240 560, 380 520 S 560 480, 600 380 S 820 330, 880 260 S 1040 180, 1120 110"
+          fill="none" stroke="#1D5BFF" stroke-width="3" stroke-dasharray="14 12" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<div id="curGlow" aria-hidden="true"></div>
+<div id="curDot" aria-hidden="true"></div>
+<div id="curLabel" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a class="logo" href="#top">Sahil<b>.</b></a>
+    <span id="chap" aria-hidden="true">STOP 00 — START</span>
+    <span class="clock" aria-hidden="true">BLR <span id="clk">—:—</span> IST</span>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#w1">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<nav id="rail" aria-label="Route stops"></nav>
+<div id="routehud" aria-hidden="true">via sacra · 11 stops · at <b id="rhStop">start</b> · <b id="rhPct">0%</b></div>
+<div id="pwrap" aria-hidden="true"><div id="pbar"></div></div>
+
+<main id="main">
+
+  <!-- STOP 00 · start -->
+  <section class="hero" id="hero" aria-label="Introduction">
+    <div class="wrap">
+      <p class="eyebrow" data-an>Agentic systems <b>×</b> algorithmic depth</p>
+      <h1 aria-label="Sahil"><span class="h1line" aria-hidden="true"><span class="ch">S</span><span class="ch">A</span><span class="ch">H</span><span class="ch">I</span><span class="ch">L</span></span></h1>
+      <p class="tagline" data-an>I build agentic-AI and production full-stack systems — <em>Codeforces Expert, applied-ML engineer.</em></p>
+
+      <dl class="minicard" data-an>
+        <div>
+          <dt>Now</dt>
+          <dd><span class="dot" aria-hidden="true"></span><strong>SWE Intern · Special Projects Group, Visa</strong> — Bangalore. Building agentic-AI pipelines for automated client reporting.</dd>
+        </div>
+        <div>
+          <dt>Edu</dt>
+          <dd>B.Tech, Electronics &amp; VLSI Engineering · <strong>IIIT-Delhi</strong> · 2023–2027</dd>
+        </div>
+      </dl>
+
+      <div class="cta">
+        <a class="btn primary" data-an href="__RESUME_PDF_URL__" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+          Résumé (PDF)
+        </a>
+        <a class="btn" data-an href="https://github.com/iamSahilNain" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.7.8.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" data-an href="https://linkedin.com/in/sahil-nain" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" data-an href="mailto:sahil23461@iiitd.ac.in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          Email
+        </a>
+      </div>
+
+      <div class="hero-foot">
+        <p class="figchip" data-an><b>The via sacra · 11 stops</b> — A Roman forum at golden hour. Every project is a monument whose architecture tells its story. Scroll to walk the route; hover a building to read it, click to travel there.</p>
+        <span class="scrollcue" data-an aria-hidden="true">Walk the forum
+          <svg viewBox="0 0 11 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 1v11M1.5 8.5 5.5 12.5 9.5 8.5"/></svg>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 01 · about -->
+  <section class="stop side-r" id="about" aria-labelledby="about-h">
+    <div class="wrap srow">
+      <div class="card wide" data-an>
+        <p class="stopline">Stop 01 · The scholar's study<span class="nx">next → the tabularium</span></p>
+        <h2 id="about-h">About</h2>
+        <div class="copy">
+          <p>I ship <strong>agentic LLM systems</strong> (LangGraph, LangChain) and production full-stack applications — currently as an SWE intern with <strong>Visa's Special Projects Group</strong> in Bangalore, building pipelines that automate client reporting.</p>
+          <p>Underneath the systems work is a serious algorithmic base: <strong>Codeforces Expert</strong> (max rating 1749) and <strong>Rank 1 in Data Structures &amp; Algorithms</strong> among ~700 students at IIIT-Delhi, with a perfect 10/10 in the course. I reason from first principles, and I'm comfortable across the stack — from research-grade mathematics to deployed, containerized services.</p>
+          <p>Most interested in: applied ML and ML engineering, agentic systems, quantitative problem-solving, and ML research.</p>
+        </div>
+        <p class="lore">A scholar's room, open on one side: scroll cubbies on the wall, an unrolled scroll on the desk, an oil lamp still burning.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 02 · QBR -->
+  <section class="stop" id="w1" aria-labelledby="w1-h">
+    <div class="wrap srow">
+      <div class="card" data-an>
+        <p class="stopline">Stop 02 · Work 01/06<span class="nx">next → Kepler's laboratory</span></p>
+        <span class="venue">The tabularium</span>
+        <h2 id="w1-h">QBR Generator</h2>
+        <span class="org">Visa — Special Projects Group</span>
+        <span class="ebadge">Flagship · Current</span>
+        <p class="esum">Agentic-AI pipeline that autonomously generates quarterly business review (QBR) PowerPoint decks for Visa's enterprise banking clients.</p>
+        <p class="edet">Multi-agent orchestration over a retrieval layer — ingestion, retrieval, slide generation.</p>
+        <p class="ttags">Python · LangChain · LangGraph · Pydantic AI · RAG · PgVector · Async Python · Docker</p>
+        <div class="elinks"><span class="enote">Internal work — no public repo.</span></div>
+        <p class="lore">The Tabularium, Rome's state archive. Scroll-stuffed shelves hold the raw data; blue packets stream from the cubbies, pass through the golden lens of the transformation arch, and emerge as white slides settling over the reflecting pool.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 03 · engine -->
+  <section class="stop side-r" id="w2" aria-labelledby="w2-h">
+    <div class="wrap srow">
+      <div class="card" data-an>
+        <p class="stopline">Stop 03 · Work 02/06<span class="nx">next → the thermae</span></p>
+        <span class="venue">Kepler's laboratory</span>
+        <h2 id="w2-h">Agentic Workflow Engine</h2>
+        <span class="org">Personal project</span>
+        <p class="esum">Stateful, cyclic multi-agent orchestration pipeline that automates complex decision trees with deterministic tool and API execution.</p>
+        <ul class="ebul">
+          <li>scikit-learn classifier for predictive routing ahead of LLM inference — ~45% lower token use and ~1.2&nbsp;s lower latency per run.</li>
+          <li>SQLite-backed persistent memory with custom trace-level debugging hooks — ~30% fewer multi-step hallucinations across 500+ test queries.</li>
+        </ul>
+        <p class="ttags">Python · LangGraph · LangChain · scikit-learn · SQLite</p>
+        <div class="elinks">
+          <a class="elink" href="https://github.com/iamSahilNain/agentic-workflow-engine" target="_blank" rel="noopener noreferrer">GitHub <span class="ar">↗</span></a>
+        </div>
+        <p class="lore">An astronomer's laboratory — an observatory dome with a telescope, a live orrery turning in the courtyard, and the workflow's DAG chalked across a slate board.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 04 · maids -->
+  <section class="stop" id="w3" aria-labelledby="w3-h">
+    <div class="wrap srow">
+      <div class="card" data-an>
+        <p class="stopline">Stop 04 · Work 03/06<span class="nx">next → the academy</span></p>
+        <span class="venue">The thermae</span>
+        <h2 id="w3-h">Maids of Cyfair</h2>
+        <span class="org">Service booking platform</span>
+        <p class="esum">Production MVP that automated a cleaning-service business's booking workflow end-to-end.</p>
+        <ul class="ebul">
+          <li>Low-latency FastAPI REST backend — sub-150&nbsp;ms average response on core endpoints.</li>
+          <li>Responsive React + Tailwind frontend, containerized and deployed on DigitalOcean — 200+ bookings/week at ~100% workflow automation.</li>
+        </ul>
+        <p class="ttags">React · FastAPI · Tailwind CSS · Docker · DigitalOcean</p>
+        <div class="elinks">
+          <a class="elink" href="https://github.com/iamSahilNain/MaidsOfCyfair" target="_blank" rel="noopener noreferrer">GitHub <span class="ar">↗</span></a>
+          <a class="elink" href="https://preone.netlify.app" target="_blank" rel="noopener noreferrer">Live <span class="ar">↗</span></a>
+        </div>
+        <p class="lore">The Roman baths — the empire's cleaning house. Steam rises off the pool and a spout keeps the water running.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 05 · t2l -->
+  <section class="stop side-r" id="w4" aria-labelledby="w4-h">
+    <div class="wrap srow">
+      <div class="card" data-an>
+        <p class="stopline">Stop 05 · Work 04/06<span class="nx">next → the glass oracle</span></p>
+        <span class="venue">The academy</span>
+        <h2 id="w4-h">Text-to-Learn</h2>
+        <span class="org">AI course generator</span>
+        <p class="esum">Full-stack app that turns any topic into a structured, multi-module course via the Gemini API.</p>
+        <p class="ttags">React + Vite · Node / Express · MongoDB · Gemini API</p>
+        <div class="elinks">
+          <a class="elink" href="https://github.com/iamSahilNain/text-to-learn" target="_blank" rel="noopener noreferrer">GitHub <span class="ar">↗</span></a>
+        </div>
+        <p class="lore">Plato's academy — a stepped hemicycle of stone benches facing a lectern, under the olive tree where the teaching happened.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 06 · cbf -->
+  <section class="stop" id="w5" aria-labelledby="w5-h">
+    <div class="wrap srow">
+      <div class="card" data-an>
+        <p class="stopline">Stop 06 · Work 05/06<span class="nx">next → the aqueducts</span></p>
+        <span class="venue">The glass oracle</span>
+        <h2 id="w5-h">Control Barrier Functions</h2>
+        <span class="org">B.Tech thesis</span>
+        <span class="ebadge alt">Research</span>
+        <p class="esum">Deadlock analysis of CBF-QP safety controllers for single-integrator navigation around obstacles.</p>
+        <p class="edet">Original results: a closed-form boundary equilibrium and its saddle-point Jacobian.</p>
+        <p class="ttags">Python · SymPy · Control Theory</p>
+        <div class="elinks">
+          <span class="enote">Repo link pending.</span>
+        </div>
+        <p class="lore">A glass oracle — the safe set itself, blown in glass. The agent drifts inside the barrier shell while fluid currents swirl around it, and the oracle overflows into twin basins below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 07 · isa -->
+  <section class="stop side-r" id="w6" aria-labelledby="w6-h">
+    <div class="wrap srow">
+      <div class="card" data-an>
+        <p class="stopline">Stop 07 · Work 06/06<span class="nx">next → the armory</span></p>
+        <span class="venue">The aqueducts</span>
+        <h2 id="w6-h">ISA Assembler &amp; CPU Simulator</h2>
+        <span class="org">Systems project</span>
+        <p class="esum">Custom 16-bit RISC architecture: a two-pass assembler plus an interactive web CPU visualizer.</p>
+        <p class="edet">Instruction decode with register and pipeline-state visualization — 15+ instructions validated against 500+ test cases.</p>
+        <p class="ttags">Python · JavaScript · HTML / CSS</p>
+        <div class="elinks">
+          <a class="elink" href="https://github.com/iamSahilNain/RISC-Simulator-And-Assember" target="_blank" rel="noopener noreferrer">GitHub <span class="ar">↗</span></a>
+        </div>
+        <p class="lore">Three aqueducts at different elevations converge on the castellum aquae — Rome's distribution house, here a CPU package ringed with gold pins, with an outflow bus carrying results away.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 08 · skills -->
+  <section class="stop" id="skills" aria-labelledby="skills-h">
+    <div class="wrap srow">
+      <div class="card wide" data-an>
+        <p class="stopline">Stop 08 · The armory<span class="nx">next → the hall of fame</span></p>
+        <h2 id="skills-h">Skills</h2>
+        <dl class="dtab">
+          <div>
+            <dt>AI / LLM Systems</dt>
+            <dd>LangGraph · LangChain · RAG · Agentic orchestration · Async Python</dd>
+          </div>
+          <div>
+            <dt>Machine Learning</dt>
+            <dd>PyTorch · scikit-learn · NumPy</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>C++ (competitive programming) · Python · JavaScript · Java</dd>
+          </div>
+          <div>
+            <dt>Web / Infra</dt>
+            <dd>React · Vite · FastAPI · Node / Express · MongoDB · Docker · Git</dd>
+          </div>
+        </dl>
+        <p class="lore">A Spartan armory: spear racks, lambda shields on the wall, gladii in their stand, a training post out front.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 09 · highlights -->
+  <section class="stop side-r" id="highlights" aria-labelledby="hl-h">
+    <div class="wrap srow">
+      <div class="card wide" data-an>
+        <p class="stopline">Stop 09 · Hall of fame<span class="nx">next → the rostra</span></p>
+        <h2 id="hl-h">Highlights</h2>
+        <dl class="dtab">
+          <div>
+            <dt>Codeforces</dt>
+            <dd><strong>Expert</strong> — max rating <strong class="count" data-to="1749">1749</strong>; top-10 on campus. <em>The laurel wreath.</em></dd>
+          </div>
+          <div>
+            <dt>DSA · IIIT-Delhi</dt>
+            <dd><strong>Rank 1</strong> among ~<strong class="count" data-to="700">700</strong> students — perfect 10/10 in the course. <em>The turning gem.</em></dd>
+          </div>
+          <div>
+            <dt>Powerlifting</dt>
+            <dd><strong>Bronze (3rd place)</strong> — IIIT-Delhi BenchPress meet, <strong class="count" data-to="2500">2500</strong>+ participants. <em>The barbell on the third plinth.</em></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 10 · contact -->
+  <section class="stop" id="contact" aria-labelledby="contact-h">
+    <div class="wrap srow">
+      <div class="card" data-an>
+        <p class="stopline">Stop 10 · The rostra</p>
+        <h2 id="contact-h">Contact</h2>
+        <p class="lead">Recruiting for SWE or quant roles, or reviewing research and residency applications? Email is the fastest way to reach me — I read everything.</p>
+        <a class="email" href="mailto:sahil23461@iiitd.ac.in">sahil23461@iiitd.ac.in</a>
+        <div class="cta">
+          <a class="btn primary" href="mailto:sahil23461@iiitd.ac.in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            Email
+          </a>
+          <a class="btn" href="https://linkedin.com/in/sahil-nain" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/iamSahilNain" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://codeforces.com/profile/sahilnain2004" target="_blank" rel="noopener noreferrer">Codeforces</a>
+          <a class="btn" href="__RESUME_PDF_URL__" target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
+        </div>
+        <p class="rest">The rostra — where the speeches were given. You've arrived.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="y">2026</span> Sahil — Bangalore, India</span>
+    <span>A Roman forum rendered live in WebGL — Three.js + GSAP · set in Archivo &amp; Fragment Mono · one HTML file, no trackers</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  window.__siteBooted = true;
+  var d = document, root = d.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGSAP = typeof gsap !== 'undefined';
+  var hasST = typeof ScrollTrigger !== 'undefined';
+  var hasThree = typeof THREE !== 'undefined';
+
+  var y = d.getElementById('y');
+  if (y) y.textContent = new Date().getFullYear();
+  var clk = d.getElementById('clk');
+  function tickClock() {
+    try {
+      clk.textContent = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata'
+      }).format(new Date());
+    } catch (e) { clk.textContent = ''; }
+  }
+  if (clk) { tickClock(); setInterval(tickClock, 30000); }
+
+  /* ── route plan: 11 stops ── */
+  var STOPS = [
+    { id: 'hero',       name: 'Start',                        side:  0 },
+    { id: 'about',      name: 'About — Scholar\u2019s study', side: -1 },
+    { id: 'w1',         name: 'QBR — The tabularium',         side:  1 },
+    { id: 'w2',         name: 'Engine — Kepler\u2019s lab',   side: -1 },
+    { id: 'w3',         name: 'Maids — The thermae',          side:  1 },
+    { id: 'w4',         name: 'T2L — The academy',            side: -1 },
+    { id: 'w5',         name: 'CBF — The glass oracle',            side:  1 },
+    { id: 'w6',         name: 'ISA — The aqueducts',          side: -1 },
+    { id: 'skills',     name: 'Skills — The armory',          side:  1 },
+    { id: 'highlights', name: 'Hall of fame',                 side: -1 },
+    { id: 'contact',    name: 'The rostra',                   side:  1 }
+  ];
+  var N = STOPS.length;
+  var WAY = [
+    [0, 4], [8, -10], [-8, -24], [9, -38], [-9, -52], [7, -66],
+    [-8, -80], [8, -94], [-7, -108], [7, -121], [0, -135]
+  ];
+
+  var rail = d.getElementById('rail');
+  if (rail) {
+    STOPS.forEach(function (s, i) {
+      if (i > 0) { var seg = d.createElement('span'); seg.className = 'seg'; rail.appendChild(seg); }
+      var b = d.createElement('button');
+      b.className = 'stopdot'; b.type = 'button';
+      b.setAttribute('aria-label', 'Go to stop ' + i + ': ' + s.name);
+      b.addEventListener('click', function () {
+        var el = d.getElementById(s.id);
+        if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+      rail.appendChild(b);
+    });
+  }
+  var dots = rail ? rail.querySelectorAll('.stopdot') : [];
+
+  var mids = [], uTarget = 0, uSmooth = 0, curStop = 0;
+  function cacheMids() {
+    mids = STOPS.map(function (s) {
+      var el = d.getElementById(s.id);
+      if (!el) return 0;
+      var r = el.getBoundingClientRect();
+      return r.top + window.pageYOffset + r.height / 2;
+    });
+  }
+  function computeU() {
+    var c = window.pageYOffset + window.innerHeight / 2;
+    if (c <= mids[0]) return 0;
+    if (c >= mids[N - 1]) return 1;
+    var k = 0;
+    while (k < N - 2 && c > mids[k + 1]) k++;
+    var local = (c - mids[k]) / Math.max(mids[k + 1] - mids[k], 1);
+    var e = local * local * (3 - 2 * local);
+    return (k + e) / (N - 1);
+  }
+  function stopHUD() {
+    var k = Math.round(uSmooth * (N - 1));
+    if (k !== curStop) {
+      curStop = k;
+      var chap = d.getElementById('chap');
+      if (chap) chap.textContent = 'STOP ' + ('0' + k).slice(-2) + ' — ' + STOPS[k].name.toUpperCase();
+      var rh = d.getElementById('rhStop');
+      if (rh) rh.textContent = STOPS[k].name.toLowerCase();
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('on', i === k);
+        dots[i].classList.toggle('done', i < k);
+      }
+      if (hasGSAP && chap) gsap.fromTo(chap, { opacity: 0.15 }, { opacity: 1, duration: 0.4 });
+    }
+    var rp = d.getElementById('rhPct');
+    if (rp) rp.textContent = Math.round(uSmooth * 100) + '%';
+  }
+  window.addEventListener('resize', function () { setTimeout(cacheMids, 120); });
+  cacheMids();
+  window.addEventListener('load', cacheMids);
+
+  var glOK = false, MAP = null;
+  if (!reduce && hasThree) {
+    try { MAP = buildMap(); glOK = !!MAP; } catch (e) { console.warn('3D forum failed:', e); glOK = false; }
+  }
+  var fbk = d.querySelector('.mapFallback');
+  if (glOK && fbk) fbk.style.display = 'none';
+  if (!glOK) { var rh0 = d.getElementById('routehud'); if (rh0) rh0.style.display = 'none'; }
+
+  function buildMap() {
+    var canvas = d.getElementById('gl');
+    if (!canvas) return null;
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+    var small = window.innerWidth < 760;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xF3E9DB);
+    scene.fog = new THREE.Fog(0xF3E9DB, 38, 85);
+
+    var camFovBase = 34, camDist = 1, camLift = 0, parScale = 1;
+    var DESIGN_ASPECT = 1.6;            /* wider than this = desktop framing */
+    var cam = new THREE.PerspectiveCamera(camFovBase, 1, 0.1, 160);
+    function resize() {
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      var asp = w / h;
+      cam.aspect = asp;
+      if (asp >= DESIGN_ASPECT) {
+        cam.fov = camFovBase; camDist = 1; camLift = 0; parScale = 1;
+      } else {
+        /* portrait recompose — t: 0 at design aspect, 1 on a very tall phone.
+           Widen the lens, pull the rig back and up, and calm the parallax so the
+           side-alternating monuments still land inside a narrow frame. Tune here. */
+        var t = Math.min(1, (DESIGN_ASPECT - asp) / (DESIGN_ASPECT - 0.46));
+        cam.fov = camFovBase + t * 14;
+        camDist = 1 + t * 0.6;
+        camLift = t * 3.5;
+        parScale = 1 - t * 0.5;
+      }
+      cam.updateProjectionMatrix();
+    }
+    resize();
+
+    /* golden-hour Mediterranean light */
+    scene.add(new THREE.HemisphereLight(0xFFF6E8, 0xE5D2B8, 0.85));
+    var sun = new THREE.DirectionalLight(0xFFE9C4, 0.78);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+    sun.shadow.camera.left = -24; sun.shadow.camera.right = 24;
+    sun.shadow.camera.top = 24; sun.shadow.camera.bottom = -24;
+    sun.shadow.camera.near = 1; sun.shadow.camera.far = 80;
+    sun.shadow.bias = -0.0003;
+    scene.add(sun); scene.add(sun.target);
+    var fillLight = new THREE.DirectionalLight(0xCFE0FF, 0.18);
+    fillLight.position.set(-10, 8, -5);
+    scene.add(fillLight);
+
+    /* ── adaptive quality: scale to the device first, then to measured frame rate ── */
+    var fillerGroup = null, bailed = false;
+    var DPR = window.devicePixelRatio || 1;
+    var TIERS = [
+      { pr: Math.min(DPR, small ? 1.5 : 1.75), shadows: true,  shMap: small ? 1024 : 2048, fog: [38, 85] },
+      { pr: Math.min(DPR, 1.25),               shadows: true,  shMap: 1024,                fog: [34, 72] },
+      { pr: 1,                                  shadows: true,  shMap: 512,                 fog: [30, 60] },
+      { pr: 1,                                  shadows: false, shMap: 512,                 fog: [26, 52] }
+    ];
+    var curTier = 0;
+    function setQuality(level) {
+      level = Math.max(0, Math.min(TIERS.length - 1, level));
+      curTier = level;
+      var q = TIERS[level];
+      renderer.setPixelRatio(q.pr);
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      if (sun.shadow.mapSize.x !== q.shMap) {
+        sun.shadow.mapSize.set(q.shMap, q.shMap);
+        if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+      }
+      if (renderer.shadowMap.enabled !== q.shadows) {
+        renderer.shadowMap.enabled = q.shadows;
+        sun.castShadow = q.shadows;
+        scene.traverse(function (o) { if (o.material) o.material.needsUpdate = true; });
+      }
+      scene.fog.near = q.fog[0]; scene.fog.far = q.fog[1];
+      if (fillerGroup) fillerGroup.visible = level < 3;
+    }
+    function bailToFallback() {
+      if (bailed) return;
+      bailed = true;
+      canvas.style.display = 'none';
+      var fb = d.querySelector('.mapFallback'); if (fb) fb.style.display = '';
+      var rh = d.getElementById('routehud'); if (rh) rh.style.display = 'none';
+      try { renderer.dispose(); } catch (e) {}
+    }
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); bailToFallback(); }, false);
+    /* starting tier from device hints, before the first frame is drawn */
+    var startTier = small ? 1 : 0;
+    var devMem = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 8;
+    if (devMem <= 4 || cores <= 4) startTier = Math.max(startTier, 1);
+    if (devMem <= 3 || cores <= 2) startTier = Math.max(startTier, 2);
+    setQuality(startTier);
+
+    function rng(seed) { return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }; }
+
+    /* ── procedural Roman flagstone street texture ── */
+    function makeStreetTexture() {
+      var c = d.createElement('canvas'); c.width = c.height = 512;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#DECBAE';
+      ctx.fillRect(0, 0, 512, 512);
+      var r2 = rng(99), cell = 64;
+      for (var gy = 0; gy < 8; gy++) {
+        var skip = false;
+        for (var gx = 0; gx < 8; gx++) {
+          if (skip) { skip = false; continue; }
+          var dbl = r2() < 0.18 && gx < 7;
+          var w = dbl ? cell * 2 : cell;
+          if (dbl) skip = true;
+          var pad = 2.5 + r2() * 3;
+          var tone = 0.93 + r2() * 0.09;
+          var rr = Math.round(0xF1 * tone), gg = Math.round(0xE4 * tone), bb = Math.round(0xCD * tone);
+          ctx.fillStyle = 'rgb(' + rr + ',' + gg + ',' + bb + ')';
+          ctx.fillRect(gx * cell + pad, gy * cell + pad,
+                       w - pad * 2 - r2() * 4, cell - pad * 2 - r2() * 4);
+          if (r2() < 0.25) {
+            ctx.fillStyle = 'rgba(180,150,110,0.12)';
+            ctx.fillRect(gx * cell + pad + 8 + r2() * 20, gy * cell + pad + 8 + r2() * 20, 14, 10);
+          }
+        }
+      }
+      var tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(44, 66);
+      if (renderer.capabilities && renderer.capabilities.getMaxAnisotropy) {
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      }
+      return tex;
+    }
+    var ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(160, 240),
+      new THREE.MeshLambertMaterial({ map: makeStreetTexture() })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.set(0, 0, -66);
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    /* ── materials — terracotta & marble ── */
+    var mMarble = new THREE.MeshLambertMaterial({ color: 0xFBF7EF });
+    var mBase   = new THREE.MeshLambertMaterial({ color: 0xF2E9DA });
+    var mPlinth = new THREE.MeshLambertMaterial({ color: 0xE6D9C5 });
+    var mTerra  = new THREE.MeshLambertMaterial({ color: 0xC26744 });
+    var mTerraD = new THREE.MeshLambertMaterial({ color: 0xA8502F });
+    var mBlue   = new THREE.MeshLambertMaterial({ color: 0x1D5BFF });
+    var mGold   = new THREE.MeshLambertMaterial({ color: 0xC49A3C });
+    var mBronze = new THREE.MeshLambertMaterial({ color: 0xCD7F32 });
+    var mSlide  = new THREE.MeshLambertMaterial({ color: 0xFCFAF4 });
+    var mStem   = new THREE.MeshLambertMaterial({ color: 0xA8998A });
+    var mWood   = new THREE.MeshLambertMaterial({ color: 0x8A6B4F });
+    var mOlive  = new THREE.MeshLambertMaterial({ color: 0x7E8455 });
+    var mSlate  = new THREE.MeshLambertMaterial({ color: 0x4A4A52 });
+    var mWater  = new THREE.MeshLambertMaterial({ color: 0x2E6BE8, transparent: true, opacity: 0.55 });
+    var mGlass  = new THREE.MeshPhongMaterial({ color: 0xCFE6FA, transparent: true, opacity: 0.2, shininess: 90, depthWrite: false });
+    var mFlow   = new THREE.MeshLambertMaterial({ color: 0x4E85F0, transparent: true, opacity: 0.45, depthWrite: false });
+    var mEdge     = new THREE.LineBasicMaterial({ color: 0xC9B6A0, transparent: true, opacity: 0.45 });
+    var mEdgeWire = new THREE.LineBasicMaterial({ color: 0x6090FF, transparent: true, opacity: 0.75 });
+    var mChalk    = new THREE.LineBasicMaterial({ color: 0xF2EFE6, transparent: true, opacity: 0.9 });
+
+    /* ── geometry helpers ── */
+    function box(g, w, h, dp, x, yy, z, mat, edges, ry) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, dp), mat || mMarble);
+      m.position.set(x, yy + h / 2, z);
+      if (ry) m.rotation.y = ry;
+      m.castShadow = true; m.receiveShadow = true;
+      g.add(m);
+      if (edges) {
+        var e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), mEdge);
+        e.position.copy(m.position); e.rotation.copy(m.rotation);
+        g.add(e);
+      }
+      return m;
+    }
+    function cyl(g, rTop, rBot, h, seg, x, yc, z, mat) {
+      var m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, seg || 14), mat || mMarble);
+      m.position.set(x, yc, z);
+      m.castShadow = true; m.receiveShadow = true;
+      g.add(m);
+      return m;
+    }
+    function sph(g, r, x, yc, z, mat, ws, hs) {
+      var m = new THREE.Mesh(new THREE.SphereGeometry(r, ws || 14, hs || 11), mat || mMarble);
+      m.position.set(x, yc, z);
+      m.castShadow = true;
+      g.add(m);
+      return m;
+    }
+    function column(g, x, z, height, radius, mat, yBase) {
+      radius = radius || 0.13;
+      height = height || 1.8;
+      mat = mat || mMarble;
+      yBase = yBase || 0;
+      cyl(g, radius * 1.4, radius * 1.5, 0.12, 14, x, yBase + 0.06, z, mBase);
+      cyl(g, radius * 0.88, radius, height, 14, x, yBase + 0.12 + height / 2, z, mat);
+      cyl(g, radius * 1.45, radius * 0.9, 0.18, 14, x, yBase + 0.12 + height + 0.09, z, mBase);
+      box(g, radius * 3.2, 0.1, radius * 3.2, x, yBase + 0.12 + height + 0.18, z, mBase, false);
+      return yBase + 0.12 + height + 0.28;
+    }
+    function columnRow(g, count, spacing, zPos, height, radius, yBase) {
+      var w = (count - 1) * spacing, top = 0;
+      for (var i = 0; i < count; i++) {
+        top = column(g, -w / 2 + i * spacing, zPos, height, radius, mMarble, yBase);
+      }
+      return top;
+    }
+    function edge3d(g, x1, y1, z1, x2, y2, z2, mat) {
+      var geo = new THREE.BufferGeometry().setFromPoints(
+        [new THREE.Vector3(x1, y1, z1), new THREE.Vector3(x2, y2, z2)]);
+      var line = new THREE.Line(geo, mat || mEdgeWire);
+      g.add(line);
+      return line;
+    }
+    function terraRoof(g, layers, x, yStart, z) {
+      var yA = yStart;
+      for (var i = 0; i < layers.length; i++) {
+        box(g, layers[i][0], layers[i][1], layers[i][2], x, yA, z,
+            i % 2 === 0 ? mTerra : mTerraD, false);
+        yA += layers[i][1];
+      }
+      return yA;
+    }
+    function amphora(g, x, z, s) {
+      s = s || 1;
+      cyl(g, 0.11 * s, 0.15 * s, 0.1 * s, 10, x, 0.05 * s, z, mTerraD);
+      var body = sph(g, 0.26 * s, x, 0.42 * s, z, mTerra, 12, 10);
+      body.scale.y = 1.35;
+      cyl(g, 0.08 * s, 0.1 * s, 0.22 * s, 10, x, 0.86 * s, z, mTerra);
+      cyl(g, 0.12 * s, 0.09 * s, 0.06 * s, 10, x, 1.0 * s, z, mTerraD);
+    }
+    function oliveTree(g, x, z, s) {
+      s = s || 1;
+      var trunk = cyl(g, 0.06 * s, 0.1 * s, 0.95 * s, 8, x, 0.48 * s, z, mWood);
+      trunk.rotation.z = 0.08;
+      sph(g, 0.42 * s, x + 0.06 * s, 1.18 * s, z, mOlive, 10, 8);
+      sph(g, 0.3 * s, x - 0.25 * s, 0.98 * s, z + 0.14 * s, mOlive, 9, 7);
+      sph(g, 0.26 * s, x + 0.3 * s, 1.0 * s, z - 0.18 * s, mOlive, 9, 7);
+    }
+    function figure(g, x, z, s, mat, ry) {
+      s = s || 1; mat = mat || mBase;
+      var bod = cyl(g, 0.1 * s, 0.13 * s, 0.5 * s, 8, x, 0.25 * s, z, mat);
+      if (ry) bod.rotation.y = ry;
+      sph(g, 0.1 * s, x, 0.6 * s, z, mat, 9, 7);
+    }
+    function flameAt(g, x, yy, z, s, ph) {
+      s = s || 1;
+      var f = new THREE.Mesh(new THREE.ConeGeometry(0.12 * s, 0.3 * s, 8), mGold);
+      f.position.set(x, yy, z); f.castShadow = true; g.add(f);
+      anims.push(function (t) { f.scale.setScalar(1 + 0.18 * Math.sin(t * 7 + (ph || 0))); });
+      return f;
+    }
+    function ladder(g, x, z, h, leanX, ry) {
+      var lg = new THREE.Group(); lg.position.set(x, 0, z);
+      if (ry) lg.rotation.y = ry;
+      lg.rotation.x = leanX || 0;
+      g.add(lg);
+      box(lg, 0.05, h, 0.05, -0.17, 0, 0, mWood, false);
+      box(lg, 0.05, h, 0.05,  0.17, 0, 0, mWood, false);
+      var nR = Math.floor(h / 0.3);
+      for (var i = 1; i <= nR; i++) box(lg, 0.36, 0.04, 0.045, 0, i * 0.3 - 0.04, 0, mWood, false);
+      return lg;
+    }
+
+    /* ── animation registry — every living detail registers here ── */
+    var anims = [];
+
+    function steamAt(g, x, yStart, z, count) {
+      var puffs = [];
+      for (var i = 0; i < count; i++) {
+        var mat = new THREE.MeshLambertMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.32, depthWrite: false });
+        var p = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), mat);
+        p.position.set(x, yStart, z);
+        g.add(p);
+        puffs.push({ m: p, ph: i / count });
+      }
+      anims.push(function (t) {
+        for (var i = 0; i < puffs.length; i++) {
+          var f = (t * 0.32 + puffs[i].ph) % 1;
+          puffs[i].m.position.set(x + Math.sin((t + i * 2.1) * 1.3) * 0.1, yStart + f * 1.5, z);
+          puffs[i].m.scale.setScalar(0.6 + f * 1.3);
+          puffs[i].m.material.opacity = 0.34 * (1 - f);
+        }
+      });
+    }
+
+    /* packets riding a straight channel — data as water */
+    function flow(g, x1, y1, z1, x2, y2, z2, n, speed, mat, gw, gh, gd) {
+      var from = new THREE.Vector3(x1, y1, z1), to = new THREE.Vector3(x2, y2, z2);
+      var dir = to.clone().sub(from), len = dir.length();
+      var geo = new THREE.BoxGeometry(gw || 0.16, gh || 0.07, gd || 0.16);
+      var packets = [];
+      for (var i = 0; i < n; i++) {
+        var p = new THREE.Mesh(geo, mat || mBlue);
+        g.add(p); packets.push(p);
+      }
+      var tmpV = new THREE.Vector3();
+      anims.push(function (t) {
+        for (var i = 0; i < packets.length; i++) {
+          var f = ((t * speed) / len + i / n) % 1;
+          tmpV.copy(dir).multiplyScalar(f).add(from);
+          packets[i].position.copy(tmpV);
+        }
+      });
+    }
+
+    /* ── the via sacra ── */
+    var pts = WAY.map(function (p) { return new THREE.Vector3(p[0], 0, p[1]); });
+    var curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.4);
+    var Lc = curve.getLength();
+    var dashN = Math.floor(Lc / 0.85);
+    var mAhead = new THREE.MeshBasicMaterial({ color: 0xCBB698 });
+    var mDone  = new THREE.MeshBasicMaterial({ color: 0x1D5BFF });
+    var dashGeo = new THREE.BoxGeometry(0.22, 0.028, 0.55);
+    var dashes = [];
+    for (var j = 0; j < dashN; j++) {
+      var uu = (j + 0.5) / dashN;
+      var p = curve.getPointAt(uu), tg = curve.getTangentAt(uu);
+      var dm = new THREE.Mesh(dashGeo, mAhead);
+      dm.position.set(p.x, 0.03, p.z);
+      dm.lookAt(p.x + tg.x, 0.03, p.z + tg.z);
+      scene.add(dm);
+      dashes.push({ m: dm, u: uu, blue: false });
+    }
+
+    /* you-are-here marker */
+    var marker = new THREE.Group();
+    cyl(marker, 0.32, 0.38, 0.15, 10, 0, 0.08, 0, mPlinth);
+    cyl(marker, 0.14, 0.16, 0.5, 10, 0, 0.38, 0, mMarble);
+    sph(marker, 0.22, 0, 0.78, 0, mBlue, 18, 14);
+    var mkRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.42, 0.03, 8, 32),
+      new THREE.MeshBasicMaterial({ color: 0x1D5BFF, transparent: true, opacity: 0.5 })
+    );
+    mkRing.rotation.x = -Math.PI / 2; mkRing.position.y = 0.03; marker.add(mkRing);
+    scene.add(marker);
+
+    /* ── buildings ── */
+    var SIDE_OFF = small ? 4.2 : 4.8;
+    var hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+    var hits = [];
+    function buildingAt(i, builder, hitSize) {
+      var s = STOPS[i], w = WAY[i];
+      var g = new THREE.Group();
+      g.position.set(w[0] + (s.side || 1) * SIDE_OFF, 0, w[1]);
+      builder(g);
+      var hs = hitSize || 6.5;
+      var hit = new THREE.Mesh(new THREE.BoxGeometry(hs, 9, hs), hitMat);
+      hit.position.y = 4.5; hit.userData.stop = i;
+      g.add(hit); hits.push(hit);
+      scene.add(g);
+      return g;
+    }
+
+    /* ════ 00 START — triumphal arch ════ */
+    (function () {
+      var g = new THREE.Group(); g.position.set(WAY[0][0], 0, WAY[0][1] + 1.2);
+      box(g, 3.2, 0.14, 3.2, 0, 0, 0, mPlinth, true);
+      box(g, 0.7, 2.0, 0.9, -0.9, 0.14, 0, mBase, true);
+      box(g, 0.7, 2.0, 0.9,  0.9, 0.14, 0, mBase, true);
+      box(g, 2.5, 0.32, 0.9, 0, 2.14, 0, mMarble, true);
+      box(g, 0.28, 0.28, 0.92, 0, 1.88, 0, mBlue, false);
+      box(g, 2.5, 0.42, 0.55, 0, 2.46, 0, mTerra, false);
+      sph(g, 0.1, -0.95, 3.0, 0, mGold); sph(g, 0.1, 0.95, 3.0, 0, mGold);
+      box(g, 2.2, 0.12, 0.05, 0, 2.62, 0.305, mGold, false);
+      cyl(g, 0.05, 0.06, 0.6, 7, -1.45, 0.44, 0.9, mWood);
+      flameAt(g, -1.45, 0.82, 0.9, 0.7, 0.4);
+      cyl(g, 0.05, 0.06, 0.6, 7, 1.45, 0.44, 0.9, mWood);
+      flameAt(g, 1.45, 0.82, 0.9, 0.7, 1.9);
+      scene.add(g);
+    })();
+
+    /* ════ 01 ABOUT — the scholar's study ════ */
+    buildingAt(1, function (g) {
+      g.rotation.y = -0.5;
+      box(g, 4.4, 0.14, 3.8, 0, 0,    0, mPlinth, true);
+      box(g, 4.0, 0.12, 3.4, 0, 0.14, 0, mBase, true);
+      var fl = 0.26;
+      box(g, 3.6, 2.3, 0.18, 0, fl, -1.45, mMarble, true);
+      box(g, 0.18, 2.3, 2.9,  1.75, fl, 0, mMarble, true);
+      box(g, 0.18, 1.0, 2.9, -1.75, fl, 0, mMarble, true);
+      column(g, -1.72, 1.42, 2.1, 0.1, mMarble, fl);
+      column(g,  1.72, 1.42, 2.1, 0.1, mMarble, fl);
+      terraRoof(g, [[4.3, 0.22, 3.6], [3.5, 0.2, 2.9], [2.5, 0.18, 2.0]], 0, fl + 2.3, -0.15);
+      /* scroll wall: boards, dividers, scroll ends — the data of a life */
+      box(g, 2.6, 0.06, 0.3, 0, fl + 0.7, -1.28, mWood, false);
+      box(g, 2.6, 0.06, 0.3, 0, fl + 1.25, -1.28, mWood, false);
+      box(g, 2.6, 0.06, 0.3, 0, fl + 1.8, -1.28, mWood, false);
+      for (var dv = -1; dv <= 1; dv++) box(g, 0.05, 1.16, 0.3, dv * 0.88, fl + 0.7, -1.28, mWood, false);
+      var sc = [[-1.05,0.95],[-0.62,0.95],[-0.2,0.95],[0.45,0.95],[1.05,0.95],
+                [-1.05,1.5],[-0.4,1.5],[0.25,1.5],[0.65,1.5],[1.05,1.5]];
+      for (var si = 0; si < sc.length; si++) {
+        var scr = cyl(g, 0.07, 0.07, 0.3, 8, sc[si][0], fl + sc[si][1], -1.26, si % 3 === 0 ? mSlide : mBase);
+        scr.rotation.x = Math.PI / 2;
+      }
+      /* the desk */
+      var dk = new THREE.Group(); dk.position.set(0.15, 0, 0.45); dk.rotation.y = 0.28; g.add(dk);
+      box(dk, 1.5, 0.08, 0.74, 0, fl + 0.66, 0, mWood, false);
+      cyl(dk, 0.04, 0.05, 0.66, 8, -0.66, fl + 0.33, -0.3, mWood);
+      cyl(dk, 0.04, 0.05, 0.66, 8,  0.66, fl + 0.33, -0.3, mWood);
+      cyl(dk, 0.04, 0.05, 0.66, 8, -0.66, fl + 0.33,  0.3, mWood);
+      cyl(dk, 0.04, 0.05, 0.66, 8,  0.66, fl + 0.33,  0.3, mWood);
+      box(dk, 0.7, 0.02, 0.42, -0.15, fl + 0.74, 0, mSlide, false);
+      var rl1 = cyl(dk, 0.045, 0.045, 0.46, 8, -0.52, fl + 0.78, 0, mBase); rl1.rotation.x = Math.PI / 2;
+      var rl2 = cyl(dk, 0.045, 0.045, 0.46, 8,  0.24, fl + 0.78, 0, mBase); rl2.rotation.x = Math.PI / 2;
+      cyl(dk, 0.05, 0.05, 0.07, 8, 0.5, fl + 0.74, -0.18, mSlate);
+      sph(dk, 0.05, 0.52, fl + 0.76, 0.2, mGold, 8, 6);
+      var flame = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.09, 6), mBlue);
+      flame.position.set(0.52, fl + 0.86, 0.2); dk.add(flame);
+      anims.push(function (t) { flame.scale.setScalar(1 + 0.25 * Math.sin(t * 9)); });
+      /* stool + amphora */
+      box(g, 0.34, 0.42, 0.34, -0.85, fl, 0.85, mWood, false);
+      box(g, 0.36, 0.05, 0.36, -0.85, fl + 0.42, 0.85, mTerra, false);
+      amphora(g, 1.35, 0.95, 0.9);
+      box(g, 1.8, 0.02, 1.2, 0.15, fl + 0.005, 0.45, mTerraD, false);
+      box(dk, 0.26, 0.015, 0.18, -0.5, fl + 0.74, 0.22, mSlate, false);
+      box(g, 0.1, 0.56, 0.44, 1.62, fl + 1.2, -0.6, mPlinth, false);
+      cyl(g, 0.05, 0.07, 0.12, 8, 1.6, fl + 1.32, -0.6, mBase);
+      sph(g, 0.085, 1.6, fl + 1.47, -0.6, mMarble, 9, 7);
+    });
+
+    /* ════ 02 QBR — the tabularium: data → lens → slides over the pool ════ */
+    buildingAt(2, function (g) {
+      g.rotation.y = -0.18;
+      box(g, 3.6, 0.18, 6.2, 0, 0, 0.05, mPlinth, true);
+
+      /* the archive: a great scroll-shelf wall (the raw data) */
+      box(g, 3.2, 3.0, 0.2, 0, 0.18, -1.62, mMarble, true);
+      box(g, 0.2, 3.0, 0.55, -1.5, 0.18, -1.4, mMarble, true);
+      box(g, 0.2, 3.0, 0.55,  1.5, 0.18, -1.4, mMarble, true);
+      box(g, 3.2, 0.42, 0.55, 0, 0.18, -1.4, mBase, true);
+      for (var sb = 0; sb < 4; sb++)
+        box(g, 2.8, 0.07, 0.5, 0, 0.6 + sb * 0.62, -1.4, mWood, false);
+      box(g, 0.07, 2.42, 0.5, -0.5, 0.6, -1.4, mWood, false);
+      box(g, 0.07, 2.42, 0.5,  0.5, 0.6, -1.4, mWood, false);
+      var cub = [[-1.0,0.95],[-0.78,0.95],[0.05,0.95],[0.95,0.95],
+                 [-0.95,1.57],[0.0,1.57],[0.22,1.57],[1.0,1.57],[0.78,1.57],
+                 [-1.05,2.19],[-0.2,2.19],[0.9,2.19],
+                 [-0.85,2.81],[0.1,2.81],[1.05,2.81]];
+      for (var sc2 = 0; sc2 < cub.length; sc2++) {
+        var scr2 = cyl(g, 0.075, 0.075, 0.42, 8, cub[sc2][0], cub[sc2][1], -1.32,
+          sc2 % 4 === 0 ? mTerra : (sc2 % 3 === 0 ? mSlide : mBase));
+        scr2.rotation.x = Math.PI / 2;
+      }
+      box(g, 0.32, 0.1, 0.36, -0.25, 0.64, -1.34, mTerraD, false);
+      box(g, 0.28, 0.09, 0.34, -0.23, 0.74, -1.33, mBlue, false, 0.1);
+      box(g, 0.3, 0.1, 0.34, 0.55, 2.26, -1.34, mGold, false, -0.08);
+      column(g, -1.78, -1.35, 2.9, 0.12, mMarble, 0.18);
+      column(g,  1.78, -1.35, 2.9, 0.12, mMarble, 0.18);
+      terraRoof(g, [[4.0, 0.2, 1.1], [3.4, 0.16, 0.9]], 0, 3.4, -1.45);
+      sph(g, 0.12, 0, 3.9, -1.45, mGold);
+      ladder(g, 0.95, -0.78, 2.3, -0.3, 0);
+      sph(g, 0.06, -0.55, 1.74, 0.4, mGold, 8, 6);
+      sph(g, 0.06,  0.55, 1.74, 0.4, mGold, 8, 6);
+      flameAt(g, -0.55, 1.86, 0.4, 0.5, 0.8);
+      flameAt(g,  0.55, 1.86, 0.4, 0.5, 2.2);
+      box(g, 0.05, 0.7, 0.5, -1.37, 0.8, -1.4, mSlate, false);
+      edge3d(g, -1.34, 1.0, -1.6, -1.34, 1.0, -1.22, mChalk);
+      edge3d(g, -1.34, 1.15, -1.6, -1.34, 1.15, -1.22, mChalk);
+      edge3d(g, -1.34, 1.3, -1.6, -1.34, 1.3, -1.22, mChalk);
+
+      /* the transformation arch — data passes through the golden lens */
+      box(g, 0.16, 1.5, 0.16, -0.55, 0.18, 0.4, mMarble, true);
+      box(g, 0.16, 1.5, 0.16,  0.55, 0.18, 0.4, mMarble, true);
+      box(g, 1.4, 0.18, 0.22, 0, 1.68, 0.4, mBase, true);
+      box(g, 1.4, 0.12, 0.16, 0, 1.86, 0.4, mTerra, false);
+      var lens = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 8, 30), mGold);
+      lens.position.set(0, 1.18, 0.4); lens.castShadow = true; g.add(lens);
+      anims.push(function (t) { lens.rotation.y = Math.sin(t * 0.8) * 0.35; });
+
+      /* the transformation itself: blue data in, white slides out */
+      flow(g, 0, 1.32, -1.24, 0, 1.19, 0.36, 4, 0.5);
+      flow(g, 0, 1.17, 0.44, 0, 1.0, 1.9, 4, 0.5, mSlide, 0.24, 0.17, 0.02);
+
+      /* the pool where finished slides stand */
+      box(g, 0.24, 0.12, 1.5, -0.85, 0.18, 2.05, mBase, true);
+      box(g, 0.24, 0.12, 1.5,  0.85, 0.18, 2.05, mBase, true);
+      box(g, 1.94, 0.12, 0.24, 0, 0.18, 1.3, mBase, true);
+      box(g, 1.94, 0.12, 0.24, 0, 0.18, 2.8, mBase, true);
+      var water = box(g, 1.46, 0.06, 1.26, 0, 0.19, 2.05, mWater, false);
+      anims.push(function (t) { water.material.opacity = 0.5 + 0.07 * Math.sin(t * 1.1); });
+      var slideBob = [];
+      for (var sl = 0; sl < 3; sl++) {
+        var sg = new THREE.Group();
+        var ssY = 0.85 + sl * 0.32;
+        cyl(sg, 0.035, 0.045, ssY - 0.45, 8, 0, (ssY - 0.45) / 2 + 0.2, 0, mStem);
+        box(sg, 1.0, 0.7, 0.05, 0, ssY - 0.35, 0, mSlide, false);
+        box(sg, 1.0, 0.15, 0.02, 0, ssY + 0.17, 0.03, mBlue, false);
+        box(sg, 0.66, 0.04, 0.02, -0.11, ssY - 0.03, 0.03, mStem, false);
+        box(sg, 0.5, 0.04, 0.02, -0.19, ssY - 0.15, 0.03, mStem, false);
+        sg.position.set((sl - 1) * 0.45, 0, 1.7 + sl * 0.35);
+        g.add(sg);
+        slideBob.push({ g: sg, ph: sl * 1.8 });
+      }
+      anims.push(function (t) {
+        for (var i = 0; i < slideBob.length; i++)
+          slideBob[i].g.position.y = Math.sin(t * 1.25 + slideBob[i].ph) * 0.05;
+      });
+    }, 8.5);
+
+    /* ════ 03 ENGINE — Kepler's laboratory ════ */
+    buildingAt(3, function (g) {
+      box(g, 5.0, 0.16, 4.6, 0, 0, 0, mPlinth, true);
+      var tw = new THREE.Group(); tw.position.set(-1.2, 0, -1.0); g.add(tw);
+      box(tw, 1.7, 2.4, 1.7, 0, 0.16, 0, mMarble, true);
+      box(tw, 1.9, 0.18, 1.9, 0, 2.56, 0, mBase, true);
+      var dome = new THREE.Mesh(
+        new THREE.SphereGeometry(0.92, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), mTerra);
+      dome.position.y = 2.74; dome.castShadow = true; tw.add(dome);
+      var scope = cyl(tw, 0.1, 0.13, 1.5, 10, 0.45, 3.45, 0.45, mGold);
+      scope.rotation.z = -0.6; scope.rotation.x = 0.5;
+      box(tw, 0.18, 0.7, 0.06, 0, 2.78, 0.85, mSlate, false);
+      /* the orrery — planets actually orbit */
+      var orr = new THREE.Group(); orr.position.set(1.45, 0, 1.15); g.add(orr);
+      var orrTop = column(orr, 0, 0, 0.85, 0.1, mMarble, 0.16);
+      sph(orr, 0.2, 0, orrTop + 0.22, 0, mGold, 14, 10);
+      var sunY = orrTop + 0.22;
+      var planetDefs = [
+        { r: 0.5,  pr: 0.06, sp: 0.95, tilt:  0.07, mat: mBlue },
+        { r: 0.8,  pr: 0.09, sp: 0.55, tilt: -0.05, mat: mTerraD },
+        { r: 1.1,  pr: 0.05, sp: 0.34, tilt:  0.1,  mat: mMarble }
+      ];
+      planetDefs.forEach(function (pd, pi) {
+        var orbit = new THREE.Mesh(new THREE.TorusGeometry(pd.r, 0.012, 6, 40), mStem);
+        orbit.rotation.x = Math.PI / 2 + pd.tilt;
+        orbit.position.y = sunY; orr.add(orbit);
+        var pivot = new THREE.Group();
+        pivot.position.y = sunY; pivot.rotation.x = pd.tilt;
+        orr.add(pivot);
+        var planet = new THREE.Mesh(new THREE.SphereGeometry(pd.pr, 10, 8), pd.mat);
+        planet.position.set(pd.r, 0, 0); planet.castShadow = true;
+        pivot.add(planet);
+        anims.push(function (t) { pivot.rotation.y = t * pd.sp + pi * 2.1; });
+      });
+      /* the DAG slate — the workflow graph, chalked */
+      var sl8 = new THREE.Group(); sl8.position.set(1.3, 0, -1.55); sl8.rotation.y = -0.55; g.add(sl8);
+      box(sl8, 0.1, 1.7, 0.1, -0.85, 0.16, 0, mWood, false);
+      box(sl8, 0.1, 1.7, 0.1,  0.85, 0.16, 0, mWood, false);
+      box(sl8, 2.0, 1.45, 0.08, 0, 0.45, 0, mSlate, true);
+      var L = [[-0.62, 0.8], [-0.62, 1.5],
+               [0, 0.62], [0, 1.15], [0, 1.68],
+               [0.62, 0.85], [0.62, 1.45]];
+      var Lm = [mBlue, mGold, mBlue, mBlue, mGold, mBlue, mGold];
+      for (var ni = 0; ni < L.length; ni++) {
+        sph(sl8, 0.065, L[ni][0], L[ni][1], 0.06, Lm[ni], 9, 7);
+      }
+      var E = [[0,2],[0,3],[1,3],[1,4],[2,5],[3,5],[3,6],[4,6]];
+      for (var eii = 0; eii < E.length; eii++) {
+        edge3d(sl8, L[E[eii][0]][0], L[E[eii][0]][1], 0.06,
+                    L[E[eii][1]][0], L[E[eii][1]][1], 0.06, mChalk);
+      }
+      box(g, 0.5, 0.09, 0.36, -1.3, 0.16, 1.5, mTerraD, false);
+      box(g, 0.44, 0.08, 0.32, -1.27, 0.25, 1.52, mBlue, false, 0.12);
+      box(g, 0.4, 0.08, 0.3, -1.32, 0.33, 1.48, mBase, false, -0.1);
+      box(tw, 1.1, 0.8, 0.05, 0, 1.45, 0.88, mSlate, true);
+      var stars = [[-0.4, 1.7], [-0.15, 2.05], [0.1, 1.8], [0.3, 2.1], [0.42, 1.65], [-0.3, 1.95]];
+      for (var st8 = 0; st8 < stars.length; st8++) {
+        sph(tw, 0.024, stars[st8][0], stars[st8][1], 0.92, mSlide, 6, 5);
+      }
+      edge3d(tw, -0.4, 1.7, 0.92, -0.15, 2.05, 0.92, mChalk);
+      edge3d(tw, -0.15, 2.05, 0.92, 0.3, 2.1, 0.92, mChalk);
+      edge3d(tw, 0.3, 2.1, 0.92, 0.42, 1.65, 0.92, mChalk);
+      var quad = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.03, 6, 16, Math.PI / 2), mGold);
+      quad.position.set(0.3, 0.66, 2.0); quad.castShadow = true; g.add(quad);
+      cyl(g, 0.04, 0.05, 0.5, 7, 0.3, 0.41, 2.0, mWood);
+    }, 8);
+
+    /* ════ 04 MAIDS — the thermae: the cleaning house ════ */
+    buildingAt(4, function (g) {
+      g.rotation.y = 0.1;
+      box(g, 5.2, 0.16, 5.2, 0, 0, 0.1, mPlinth, true);
+      box(g, 3.9, 2.0, 2.2, 0, 0.16, -1.1, mMarble, true);
+      terraRoof(g, [[3.9, 0.3, 2.3], [3.55, 0.28, 1.85], [3.1, 0.26, 1.4], [2.5, 0.24, 0.95]], 0, 2.16, -1.1);
+      var pcl = columnRow(g, 4, 1.0, 0.15, 1.6, 0.105, 0.16);
+      box(g, 4.0, 0.18, 0.5, 0, pcl, 0.15, mBase, true);
+      box(g, 0.8, 1.4, 0.07, 0, 0.16, 0.02, mBlue, false);
+      /* the steaming pool */
+      box(g, 0.28, 0.12, 1.7, -1.55, 0.16, 1.35, mBase, true);
+      box(g, 0.28, 0.12, 1.7,  1.55, 0.16, 1.35, mBase, true);
+      box(g, 2.84, 0.12, 0.28, 0, 0.16, 0.62, mBase, true);
+      box(g, 2.84, 0.12, 0.28, 0, 0.16, 2.08, mBase, true);
+      var bw = box(g, 2.8, 0.07, 1.2, 0, 0.13, 1.35, mWater, false);
+      anims.push(function (t) { bw.material.opacity = 0.5 + 0.08 * Math.sin(t * 1.4 + 1); });
+      box(g, 2.86, 0.025, 0.06, 0, 0.28, 0.62, mBlue, false);
+      box(g, 2.86, 0.025, 0.06, 0, 0.28, 2.08, mBlue, false);
+      /* spout pouring into the pool */
+      box(g, 0.22, 0.1, 0.5, 0.9, 0.45, 0.35, mBase, false);
+      var pour = box(g, 0.08, 0.32, 0.06, 0.9, 0.13, 0.62, mWater, false);
+      pour.rotation.x = 0.18;
+      steamAt(g, -0.6, 0.3, 1.3, small ? 2 : 3);
+      steamAt(g, 0.7, 0.3, 1.5, small ? 2 : 3);
+      cyl(g, 0.14, 0.18, 0.8, 8, -1.6, 2.7, -1.5, mTerraD);
+      steamAt(g, -1.6, 3.1, -1.5, 2);
+      amphora(g, -2.0, 0.4, 0.85);
+      amphora(g, -2.3, 0.75, 0.7);
+      box(g, 0.85, 0.3, 0.42, 2.15, 0.16, 1.35, mPlinth, true);
+      box(g, 0.5, 0.07, 0.3, 2.15, 0.46, 1.33, mSlide, false, 0.08);
+      box(g, 0.44, 0.07, 0.28, 2.13, 0.53, 1.37, mSlide, false, -0.06);
+      box(g, 0.4, 0.07, 0.26, 2.17, 0.6, 1.34, mSlide, false, 0.12);
+      box(g, 0.34, 0.7, 0.06, -1.15, 0.95, 0.005, mSlate, false);
+      box(g, 0.34, 0.7, 0.06,  1.15, 0.95, 0.005, mSlate, false);
+      box(g, 0.42, 0.07, 0.07, -1.15, 1.65, 0.0, mTerraD, false);
+      box(g, 0.42, 0.07, 0.07,  1.15, 1.65, 0.0, mTerraD, false);
+    }, 8);
+
+    /* ════ 05 T2L — the academy ════ */
+    buildingAt(5, function (g) {
+      g.rotation.y = -0.45;
+      box(g, 5.6, 0.14, 6.4, 0, 0, -0.9, mPlinth, true);
+      var rows = [{ r: 1.25, h: 0.32, n: 7 }, { r: 1.85, h: 0.62, n: 9 }, { r: 2.45, h: 0.92, n: 11 }];
+      for (var ri = 0; ri < rows.length; ri++) {
+        var R = rows[ri];
+        for (var bi = 0; bi < R.n; bi++) {
+          var a = 0.22 + (bi / (R.n - 1)) * (Math.PI - 0.44);
+          var bx = Math.cos(a) * R.r, bz = -0.6 - Math.sin(a) * R.r;
+          box(g, 0.62, R.h, 0.5, bx, 0.14, bz, ri % 2 === 0 ? mBase : mMarble, false, Math.PI / 2 + a);
+        }
+      }
+      box(g, 0.44, 0.92, 0.44, 0, 0.14, 1.1, mMarble, true);
+      var lt = box(g, 0.56, 0.06, 0.5, 0, 1.06, 1.1, mWood, false);
+      lt.rotation.x = -0.22;
+      var lsc = cyl(g, 0.05, 0.05, 0.4, 8, 0, 1.18, 1.06, mSlide);
+      lsc.rotation.z = Math.PI / 2;
+      cyl(g, 0.5, 0.5, 0.025, 22, 0, 0.155, 1.1, mBlue);
+      oliveTree(g, 2.0, 1.5, 1.15);
+      var stc = columnRow(g, 5, 0.95, -3.35, 1.7, 0.105, 0.14);
+      box(g, 4.6, 0.16, 0.42, 0, stc, -3.35, mBase, true);
+      box(g, 4.7, 0.12, 0.6, 0, stc + 0.16, -3.35, mTerra, false);
+      figure(g, -0.85, 0.35, 0.85, mBase, 0);
+      figure(g, 0.15, -0.05, 0.8, mPlinth, 0);
+      figure(g, 0.95, 0.4, 0.85, mBase, 0);
+      var bs5 = cyl(g, 0.045, 0.045, 0.3, 7, 1.29, 0.8, -1.93, mSlide); bs5.rotation.z = Math.PI / 2;
+      var bs6 = cyl(g, 0.045, 0.045, 0.3, 7, -1.35, 0.8, -1.85, mSlide); bs6.rotation.x = Math.PI / 2;
+      oliveTree(g, -2.3, 0.8, 0.6);
+    }, 8);
+
+    /* ════ 06 CBF — the glass oracle: the safe set, blown in glass ════ */
+    buildingAt(6, function (g) {
+      box(g, 4.2, 0.18, 4.2, 0, 0,    0, mPlinth, true);
+      box(g, 3.7, 0.14, 3.7, 0, 0.18, 0, mBase, true);
+      /* eight columns holding the gold cradle */
+      var oc8 = 0.32;
+      for (var rc = 0; rc < 8; rc++) {
+        var rca = (rc / 8) * Math.PI * 2 + Math.PI / 8;
+        oc8 = column(g, Math.cos(rca) * 1.55, Math.sin(rca) * 1.55, 1.5, 0.105, mMarble, 0.32);
+      }
+      var cradle = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.09, 10, 36), mGold);
+      cradle.rotation.x = Math.PI / 2;
+      cradle.position.y = oc8 + 0.06; cradle.castShadow = true; g.add(cradle);
+      /* the glass oracle — the barrier h(x)=0 made visible */
+      var orbY = oc8 + 1.0;
+      var glass = new THREE.Mesh(new THREE.SphereGeometry(1.35, 28, 20), mGlass);
+      glass.position.y = orbY; g.add(glass);
+      /* meridian lines on the shell */
+      var eq = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.018, 6, 44), mGold);
+      eq.rotation.x = Math.PI / 2; eq.position.y = orbY; g.add(eq);
+      var me1 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 6, 44), mStem);
+      me1.position.y = orbY; g.add(me1);
+      var me2 = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 6, 44), mStem);
+      me2.rotation.y = Math.PI / 2; me2.position.y = orbY; g.add(me2);
+      /* the agent, drifting safely inside the barrier */
+      var agent = sph(g, 0.17, 0.65, orbY, 0, mBlue, 12, 10);
+      anims.push(function (t) {
+        agent.position.set(Math.cos(t * 0.8) * 0.65, orbY + Math.sin(t * 1.6) * 0.2, Math.sin(t * 0.8) * 0.65);
+      });
+      /* fluid currents swirling around the shell */
+      var tilts = [[0.45, 0.2, 0.6], [-0.55, -0.3, -0.45], [1.05, 0.5, 0.8]];
+      tilts.forEach(function (tl, ti) {
+        var piv = new THREE.Group();
+        piv.position.y = orbY;
+        piv.rotation.x = tl[0]; piv.rotation.z = tl[1];
+        g.add(piv);
+        var arc = new THREE.Mesh(new THREE.TorusGeometry(1.08 + ti * 0.1, 0.045, 6, 30, Math.PI * 1.25), mFlow);
+        piv.add(arc);
+        anims.push(function (t) { piv.rotation.y = t * tl[2] + ti * 2.0; });
+      });
+      /* fluid droplets riding an inner current */
+      var dropPiv = new THREE.Group(); dropPiv.position.y = orbY; dropPiv.rotation.x = 0.5; g.add(dropPiv);
+      var drops = [];
+      for (var dr = 0; dr < 6; dr++) {
+        var dp = new THREE.Mesh(new THREE.SphereGeometry(0.05, 7, 5), mFlow);
+        dropPiv.add(dp); drops.push(dp);
+      }
+      anims.push(function (t) {
+        for (var i = 0; i < drops.length; i++) {
+          var da = t * 1.1 + (i / drops.length) * Math.PI * 2;
+          drops[i].position.set(Math.cos(da) * 1.2, 0, Math.sin(da) * 1.2);
+        }
+      });
+      /* the oracle overflows: twin streams into basins */
+      [-1, 1].forEach(function (sd) {
+        box(g, 0.06, orbY - 0.95, 0.06, sd * 1.12, 0.55, 0, mWater, false);
+        cyl(g, 0.4, 0.46, 0.2, 14, sd * 1.12, 0.42, 0, mBase);
+        cyl(g, 0.33, 0.33, 0.035, 14, sd * 1.12, 0.52, 0, mWater);
+        flow(g, sd * 1.12, orbY - 0.35, 0, sd * 1.12, 0.6, 0, 3, 0.7, mFlow, 0.07, 0.1, 0.07);
+      });
+      /* the safe-set projection on the floor */
+      var proj = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.035, 6, 44), mBlue);
+      proj.rotation.x = -Math.PI / 2; proj.position.y = 0.34; g.add(proj);
+    });
+
+    /* ════ 07 ISA — aqueducts converging on the castellum (CPU) ════ */
+    buildingAt(7, function (g) {
+      function aqueduct(x1, z1, x2, z2, topY, packets, outward) {
+        var dx = x2 - x1, dz = z2 - z1;
+        var len = Math.sqrt(dx * dx + dz * dz);
+        var ry = Math.atan2(-dz, dx);
+        var mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+        var ch = box(g, len, 0.16, 0.5, mx, topY, mz, mBase, true); ch.rotation.y = ry;
+        var wb = box(g, len - 0.15, 0.05, 0.32, mx, topY + 0.16, mz, mWater, false); wb.rotation.y = ry;
+        var nP = Math.max(2, Math.round(len / 1.15) + 1);
+        for (var pi2 = 0; pi2 < nP; pi2++) {
+          var f = pi2 / (nP - 1);
+          box(g, 0.3, topY, 0.46, x1 + dx * f, 0, z1 + dz * f, mMarble, false, ry);
+          if (!small && pi2 < nP - 1) {
+            var fm = (pi2 + 0.5) / (nP - 1);
+            var arch = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.055, 6, 14, Math.PI), mBase);
+            arch.position.set(x1 + dx * fm, topY - 0.42, z1 + dz * fm);
+            arch.rotation.y = ry;
+            g.add(arch);
+          }
+        }
+        var fy = topY + 0.26;
+        if (outward) flow(g, x2, fy, z2, x1, fy, z1, packets, 0.8);
+        else         flow(g, x1, fy, z1, x2, fy, z2, packets, 0.8);
+      }
+      /* the castellum aquae — the CPU package */
+      box(g, 2.8, 0.24, 2.8, 0, 0,    0, mPlinth, true);
+      box(g, 2.2, 0.2,  2.2, 0, 0.24, 0, mBase, true);
+      box(g, 1.7, 2.3,  1.7, 0, 0.44, 0, mMarble, true);
+      for (var pin = 0; pin < 16; pin++) {
+        var pa = (pin / 16) * Math.PI * 2;
+        box(g, 0.1, 0.16, 0.1, Math.cos(pa) * 1.28, 0.24, Math.sin(pa) * 1.28, mGold, false);
+      }
+      terraRoof(g, [[2.1, 0.2, 2.1], [1.5, 0.18, 1.5], [0.9, 0.16, 0.9]], 0, 2.74, 0);
+      box(g, 0.55, 0.07, 0.55, 0, 3.28, 0, mBlue, false);
+      box(g, 0.2, 0.05, 0.2, 0, 3.35, 0, mGold, false);
+      for (var wy = 0; wy < 3; wy++) for (var wx = 0; wx < 3; wx++) {
+        box(g, 0.04, 0.26, 0.22, -0.86, 0.8 + wy * 0.62, (wx - 1) * 0.5, (wx === wy) ? mBlue : mSlate, false);
+        box(g, 0.22, 0.26, 0.04, (wx - 1) * 0.5, 0.8 + wy * 0.62, 0.86, (wx === wy) ? mBlue : mSlate, false);
+      }
+      /* three intakes at different elevations + one outflow bus */
+      aqueduct(-5.6,  1.0, -1.3,  0.3, 2.2, small ? 3 : 5, false);
+      aqueduct( 1.4,  5.4,  0.4,  1.3, 1.7, small ? 3 : 4, false);
+      aqueduct( 4.8, -3.0,  1.2, -0.7, 2.6, small ? 3 : 4, false);
+      aqueduct(-1.0, -1.2, -3.6, -3.8, 1.1, 3, true);
+      cyl(g, 0.5, 0.55, 0.22, 14, -3.6, 0.11, -3.8, mBase);
+      cyl(g, 0.42, 0.42, 0.04, 14, -3.6, 0.24, -3.8, mWater);
+      var vw1 = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.025, 6, 14), mGold);
+      vw1.rotation.y = Math.PI / 2; vw1.position.set(-0.88, 1.15, 0.25); g.add(vw1);
+      var vw2 = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.025, 6, 14), mGold);
+      vw2.position.set(0.25, 1.15, 0.88); g.add(vw2);
+    }, 11);
+
+    /* ════ 08 SKILLS — the armory ════ */
+    buildingAt(8, function (g) {
+      g.rotation.y = 0.15;
+      box(g, 4.8, 0.16, 4.2, 0, 0, 0, mPlinth, true);
+      box(g, 0.18, 2.1, 3.6, 1.7, 0.16, 0, mMarble, true);
+      box(g, 1.5, 2.1, 0.18, 1.0, 0.16, -1.75, mMarble, true);
+      box(g, 1.5, 2.1, 0.18, 1.0, 0.16,  1.75, mMarble, true);
+      column(g, -0.2, -1.7, 1.9, 0.1, mMarble, 0.16);
+      column(g, -0.2,  1.7, 1.9, 0.1, mMarble, 0.16);
+      terraRoof(g, [[2.6, 0.22, 4.1], [2.0, 0.2, 3.3], [1.3, 0.18, 2.4]], 0.75, 2.26, 0);
+      /* spears against the back wall */
+      for (var sp2 = 0; sp2 < 5; sp2++) {
+        var spz = -1.3 + sp2 * 0.62;
+        var shaft = cyl(g, 0.025, 0.025, 2.2, 7, 1.38, 1.28, spz, mWood);
+        shaft.rotation.z = -0.18;
+        var tip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.18, 7), mGold);
+        tip.position.set(1.575, 2.45, spz); tip.rotation.z = -0.18;
+        tip.castShadow = true; g.add(tip);
+      }
+      /* lambda shields on the wall */
+      for (var sh = 0; sh < 3; sh++) {
+        var shz = -1.0 + sh * 1.0;
+        var disk = cyl(g, 0.4, 0.4, 0.07, 18, 1.56, 1.25, shz, sh === 1 ? mTerra : mBase);
+        disk.rotation.z = Math.PI / 2;
+        var rim = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.035, 7, 22), mGold);
+        rim.rotation.y = Math.PI / 2; rim.position.set(1.51, 1.25, shz); g.add(rim);
+        var l1 = box(g, 0.04, 0.34, 0.05, 1.5, 1.1, shz - 0.085, mBlue, false);
+        l1.rotation.x = 0.5;
+        var l2 = box(g, 0.04, 0.34, 0.05, 1.5, 1.1, shz + 0.085, mBlue, false);
+        l2.rotation.x = -0.5;
+      }
+      /* gladius stand */
+      box(g, 0.9, 0.16, 0.34, -1.3, 0.16, -1.1, mWood, false);
+      for (var gl = 0; gl < 3; gl++) {
+        var glx = -1.56 + gl * 0.26;
+        box(g, 0.06, 0.62, 0.025, glx, 0.5, -1.1, mSlide, false);
+        box(g, 0.16, 0.04, 0.04, glx, 0.42, -1.1, mGold, false);
+        sph(g, 0.035, glx, 0.36, -1.1, mGold, 7, 5);
+      }
+      /* the palus — training post */
+      cyl(g, 0.11, 0.13, 1.5, 9, -1.5, 0.91, 1.1, mWood);
+      box(g, 0.8, 0.09, 0.09, -1.5, 1.25, 1.1, mWood, false);
+      /* stacked spear tripod */
+      var tp = new THREE.Group(); tp.position.set(0.1, 0, 1.6); g.add(tp);
+      var upV = new THREE.Vector3(0, 1, 0);
+      for (var tpi = 0; tpi < 3; tpi++) {
+        var ta = (tpi / 3) * Math.PI * 2;
+        var ts = cyl(tp, 0.022, 0.022, 1.7, 6, Math.cos(ta) * 0.15, 0.85, Math.sin(ta) * 0.15, mWood);
+        var dirV = new THREE.Vector3(-Math.cos(ta) * 0.3, 1.7, -Math.sin(ta) * 0.3).normalize();
+        ts.quaternion.setFromUnitVectors(upV, dirV);
+      }
+      sph(tp, 0.06, 0, 1.72, 0, mGold, 7, 5);
+      box(g, 0.04, 0.85, 0.55, -0.55, 1.45, 0, mBlue, false);
+      box(g, 0.04, 0.08, 0.55, -0.55, 1.37, 0, mGold, false);
+      box(g, 0.3, 0.5, 0.3, 0.7, 0.16, 0.85, mWood, false);
+      var ws = cyl(g, 0.27, 0.27, 0.1, 16, 0.7, 0.85, 0.85, mStem);
+      ws.rotation.z = Math.PI / 2;
+      cyl(g, 0.09, 0.11, 0.42, 8, -2.0, 0.37, 0.5, mWood);
+      for (var qa = 0; qa < 4; qa++) {
+        var qs = cyl(g, 0.012, 0.012, 0.55, 5, -2.0 + (qa - 1.5) * 0.035, 0.62, 0.5 + (qa % 2) * 0.03, mWood);
+        qs.rotation.z = (qa - 1.5) * 0.08;
+        sph(g, 0.02, -2.0 + (qa - 1.5) * 0.055, 0.9, 0.5 + (qa % 2) * 0.03, mGold, 5, 4);
+      }
+    }, 8);
+
+    /* ════ 09 HIGHLIGHTS — hall of fame ════ */
+    buildingAt(9, function (g) {
+      g.rotation.y = -0.1;
+      box(g, 5.4, 0.18, 3.4, 0, 0, -0.2, mPlinth, true);
+      var hc = columnRow(g, 5, 1.1, -1.3, 2.0, 0.11, 0.18);
+      box(g, 5.0, 0.2, 0.5, 0, hc, -1.3, mBase, true);
+      box(g, 5.1, 0.14, 0.7, 0, hc + 0.2, -1.3, mTerra, false);
+      for (var bn = 0; bn < 4; bn++) {
+        box(g, 0.5, 1.0, 0.03, -1.65 + bn * 1.1, hc - 1.05, -1.3, mBlue, false);
+      }
+      var px9 = [-1.5, 0, 1.5];
+      for (var pl = 0; pl < 3; pl++) {
+        box(g, 1.0, 0.85, 1.0, px9[pl], 0.18, 0.45, mMarble, true);
+        box(g, 0.7, 0.06, 0.08, px9[pl], 0.55, 0.96, mGold, false);
+      }
+      /* 1 · laurel wreath — Codeforces Expert */
+      cyl(g, 0.06, 0.08, 0.3, 8, -1.5, 1.18, 0.45, mBase);
+      var wreath = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 8, 26), mGold);
+      wreath.position.set(-1.5, 1.7, 0.45); wreath.rotation.y = -0.4;
+      wreath.castShadow = true; g.add(wreath);
+      sph(g, 0.05, -1.5, 2.06, 0.45, mBlue, 7, 5);
+      /* 2 · the gem — Rank 1 in DSA, slowly turning */
+      cyl(g, 0.05, 0.07, 0.18, 8, 0, 1.12, 0.45, mBase);
+      var gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.3, 0), mBlue);
+      gem.position.set(0, 1.5, 0.45); gem.castShadow = true; g.add(gem);
+      anims.push(function (t) { gem.rotation.y = t * 0.7; });
+      /* 3 · the barbell — powerlifting bronze */
+      box(g, 0.1, 0.22, 0.1, 1.18, 1.03, 0.45, mBase, false);
+      box(g, 0.1, 0.22, 0.1, 1.82, 1.03, 0.45, mBase, false);
+      var bar = cyl(g, 0.035, 0.035, 1.2, 8, 1.5, 1.32, 0.45, mStem);
+      bar.rotation.z = Math.PI / 2;
+      var plX = [1.06, 1.16, 1.84, 1.94];
+      for (var pw = 0; pw < 4; pw++) {
+        var plate = cyl(g, (pw === 1 || pw === 2) ? 0.17 : 0.13, (pw === 1 || pw === 2) ? 0.17 : 0.13, 0.06, 14, plX[pw], 1.32, 0.45, mBronze);
+        plate.rotation.z = Math.PI / 2;
+      }
+      /* flickering braziers */
+      [-2.4, 2.4].forEach(function (bxr, bi2) {
+        cyl(g, 0.06, 0.09, 0.7, 8, bxr, 0.53, 0.6, mStem);
+        cyl(g, 0.2, 0.12, 0.14, 10, bxr, 0.95, 0.6, mBronze);
+        var fl9 = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.3, 8), mGold);
+        fl9.position.set(bxr, 1.15, 0.6); g.add(fl9);
+        anims.push(function (t) { fl9.scale.setScalar(1 + 0.18 * Math.sin(t * 7 + bi2 * 2.5)); });
+      });
+      for (var ga = 0; ga < 4; ga++) {
+        var swag = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.03, 6, 14, Math.PI), mGold);
+        swag.rotation.z = Math.PI;
+        swag.position.set(-1.65 + ga * 1.1, hc - 0.12, -1.05);
+        g.add(swag);
+      }
+      box(g, 0.95, 0.018, 1.0, 0, 0.18, 1.0, mTerraD, false);
+    }, 8);
+
+    /* ════ 10 CONTACT — the rostra ════ */
+    buildingAt(10, function (g) {
+      g.rotation.y = -0.3;
+      box(g, 4.4, 0.2, 3.0, 0, 0, -0.3, mPlinth, true);
+      box(g, 3.4, 0.95, 1.9, 0, 0.2, -0.55, mMarble, true);
+      /* ship prows on the front face — the rostra themselves */
+      for (var pr = 0; pr < 4; pr++) {
+        var prx = -1.2 + pr * 0.8;
+        box(g, 0.26, 0.3, 0.4, prx, 0.5, 0.5, mBronze, false);
+        var beak = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.4, 8), mGold);
+        beak.rotation.x = Math.PI / 2;
+        beak.position.set(prx, 0.65, 0.85); beak.castShadow = true; g.add(beak);
+      }
+      for (var ba = 0; ba < 6; ba++) {
+        cyl(g, 0.035, 0.045, 0.3, 7, -1.45 + ba * 0.58, 1.3, 0.3, mBase);
+      }
+      box(g, 3.2, 0.06, 0.08, 0, 1.45, 0.3, mBase, false);
+      box(g, 1.6, 0.6, 0.5, 0, 0.2, -1.45, mBase, true);
+      box(g, 1.6, 0.3, 0.5, 0, 0.2, -1.8, mBase, true);
+      /* lectern + the destination orb */
+      box(g, 0.36, 0.7, 0.3, 0.25, 1.15, -0.3, mMarble, false);
+      var lect = box(g, 0.46, 0.05, 0.36, 0.25, 1.85, -0.3, mWood, false);
+      lect.rotation.x = -0.25;
+      var oc = column(g, -1.1, -1.1, 1.6, 0.12, mMarble, 1.15);
+      sph(g, 0.34, -1.1, oc + 0.36, -1.1, mBlue, 18, 14);
+      /* banner poles, flags waving */
+      [[1.45, -1.25], [-0.2, -1.32]].forEach(function (fp, fi) {
+        cyl(g, 0.03, 0.04, 2.4, 7, fp[0], 2.35, fp[1], mWood);
+        var flag = box(g, 0.5, 0.32, 0.02, fp[0] + 0.27, 3.3, fp[1], mBlue, false);
+        anims.push(function (t) { flag.rotation.y = 0.25 * Math.sin(t * 2.2 + fi * 1.7); });
+      });
+      /* the audience, gathered before the platform */
+      var crowd = [[-0.9, 1.7], [0.1, 2.0], [1.0, 1.75], [-1.6, 2.3], [0.55, 2.55], [1.7, 2.4]];
+      for (var cw = 0; cw < crowd.length; cw++) {
+        cyl(g, 0.1, 0.13, 0.5, 8, crowd[cw][0], 0.25, crowd[cw][1], cw % 2 ? mBase : mPlinth);
+        sph(g, 0.1, crowd[cw][0], 0.6, crowd[cw][1], cw % 2 ? mBase : mPlinth, 9, 7);
+      }
+      cyl(g, 0.03, 0.04, 2.3, 7, 0.9, 2.3, -0.9, mWood);
+      box(g, 0.4, 0.05, 0.05, 0.9, 3.18, -0.9, mGold, false);
+      box(g, 0.16, 0.12, 0.08, 0.9, 3.26, -0.9, mGold, false);
+      sph(g, 0.05, 0.9, 3.42, -0.9, mGold, 7, 5);
+      cyl(g, 0.05, 0.06, 0.7, 7, -1.95, 0.55, 1.05, mWood);
+      flameAt(g, -1.95, 1.0, 1.05, 0.8, 0.6);
+      cyl(g, 0.05, 0.06, 0.7, 7, 1.95, 0.55, 1.05, mWood);
+      flameAt(g, 1.95, 1.0, 1.05, 0.8, 2.7);
+      figure(g, -0.35, 2.75, 0.95, mPlinth, 0);
+    }, 8.5);
+
+    /* ── filler — stray monuments, trees, amphorae, hut roofs ── */
+    var rand = rng(20260611);
+    var samples = [];
+    for (var sN = 0; sN <= 140; sN++) samples.push(curve.getPointAt(sN / 140));
+    function clearOf(x, z) {
+      for (var q = 0; q < samples.length; q++) {
+        var dxq = samples[q].x - x, dzq = samples[q].z - z;
+        if (dxq * dxq + dzq * dzq < 14) return false;
+      }
+      for (var w2 = 0; w2 < WAY.length; w2++) {
+        var bxq = WAY[w2][0] + (STOPS[w2].side || 1) * SIDE_OFF;
+        var dx2 = bxq - x, dz2 = WAY[w2][1] - z;
+        if (dx2 * dx2 + dz2 * dz2 < 44) return false;
+      }
+      return true;
+    }
+    var fillerN = small ? 30 : 60, placed = 0, tries = 0;
+    fillerGroup = new THREE.Group(); scene.add(fillerGroup);
+    while (placed < fillerN && tries < 900) {
+      tries++;
+      var fx = (rand() * 2 - 1) * 20;
+      var fz = 8 - rand() * 155;
+      if (!clearOf(fx, fz)) continue;
+      var type = rand();
+      var fg = new THREE.Group(); fg.position.set(fx, 0, fz); fillerGroup.add(fg);
+      if (type < 0.22) {
+        column(fg, 0, 0, 0.6 + rand() * 1.6, 0.09 + rand() * 0.06);
+      } else if (type < 0.4) {
+        oliveTree(fg, 0, 0, 0.7 + rand() * 0.7);
+      } else if (type < 0.52) {
+        amphora(fg, 0, 0, 0.7 + rand() * 0.5);
+      } else if (type < 0.68) {
+        var hw = 1.0 + rand() * 1.2, hd = 0.9 + rand() * 1.0, hh = 0.5 + rand() * 0.8;
+        var hry = rand() * 0.4 - 0.2;
+        box(fg, hw, hh, hd, 0, 0, 0, rand() < 0.5 ? mMarble : mBase, true, hry);
+        box(fg, hw + 0.25, 0.16, hd + 0.25, 0, hh, 0, mTerra, false, hry);
+      } else {
+        var fw = 0.7 + rand() * 1.8, fd = 0.7 + rand() * 1.8, fh2 = 0.15 + rand() * rand() * 1.8;
+        box(fg, fw, fh2, fd, 0, 0, 0, rand() < 0.5 ? mMarble : mBase, rand() < 0.4, rand() * 0.3 - 0.15);
+      }
+      placed++;
+    }
+    if (fillerGroup) fillerGroup.visible = curTier < 3;
+
+    /* ── camera rig ── */
+    var OFF = new THREE.Vector3(-10.5, 12, 10.5);
+    var parX = 0, parY = 0;
+    window.addEventListener('pointermove', function (e) {
+      parX = (e.clientX / window.innerWidth - 0.5);
+      parY = (e.clientY / window.innerHeight - 0.5);
+    }, { passive: true });
+
+    var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(-2, -2);
+    var hovered = -1, label = d.getElementById('curLabel');
+    window.addEventListener('pointermove', function (e) {
+      ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
+      ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    }, { passive: true });
+    window.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('a,button,input,.card,header,#rail')) return;
+      if (hovered > 0) {
+        var el = d.getElementById(STOPS[hovered].id);
+        if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    }, { passive: true });
+
+    var running = true;
+    d.addEventListener('visibilitychange', function () { running = !d.hidden; });
+    var rT;
+    window.addEventListener('resize', function () {
+      cancelAnimationFrame(rT); rT = requestAnimationFrame(resize);
+    });
+
+    var tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+    var tAcc = 0, last = performance.now();
+
+    var fpsAccum = 0, fpsFrames = 0, lastTune = 0;
+    function frame(now) {
+      if (bailed) return;
+      requestAnimationFrame(frame);
+      if (!running) { last = now; return; }
+      var dt = Math.min((now - last) / 1000, 0.05); last = now; tAcc += dt;
+
+      /* frame-rate watchdog: step quality down if we can't hold ~30fps;
+         drop to the static map only as a genuine last resort */
+      fpsAccum += dt; fpsFrames++;
+      if (fpsAccum >= 1) {
+        var fps = fpsFrames / fpsAccum; fpsAccum = 0; fpsFrames = 0;
+        if (fps < 30 && tAcc - lastTune > 2.5) {
+          if (curTier < TIERS.length - 1) { setQuality(curTier + 1); lastTune = tAcc; }
+          else if (fps < 22) { bailToFallback(); return; }
+        }
+      }
+
+      uTarget = computeU();
+      uSmooth += (uTarget - uSmooth) * 0.07;
+      var u = Math.min(Math.max(uSmooth, 0), 1);
+
+      curve.getPointAt(u, tmpA);
+      var ahead = Math.min(u + 0.025, 1);
+      curve.getPointAt(ahead, tmpB);
+
+      cam.position.set(
+        tmpA.x + OFF.x * camDist + parX * 1.6 * parScale,
+        OFF.y + camLift + parY * -1.2 * parScale,
+        tmpA.z + OFF.z * camDist + parX * 0.6 * parScale
+      );
+      cam.lookAt(tmpB.x, 0.7, tmpB.z);
+
+      sun.position.set(tmpA.x + 14, 22, tmpA.z + 8);
+      sun.target.position.set(tmpA.x, 0, tmpA.z);
+      sun.target.updateMatrixWorld();
+
+      marker.position.set(tmpA.x, 0.12 + Math.sin(tAcc * 3) * 0.07, tmpA.z);
+      mkRing.scale.setScalar(1 + 0.18 * Math.sin(tAcc * 2.4));
+
+      /* every living detail */
+      for (var ai = 0; ai < anims.length; ai++) anims[ai](tAcc, dt);
+
+      for (var j2 = 0; j2 < dashes.length; j2++) {
+        var dsh = dashes[j2], shouldBlue = dsh.u <= u;
+        if (shouldBlue !== dsh.blue) { dsh.blue = shouldBlue; dsh.m.material = shouldBlue ? mDone : mAhead; }
+      }
+
+      ray.setFromCamera(ndc, cam);
+      var hit = ray.intersectObjects(hits, false);
+      var hi = hit.length ? hit[0].object.userData.stop : -1;
+      if (hi !== hovered) {
+        hovered = hi;
+        if (label) {
+          if (hi > 0) {
+            label.textContent = 'STOP ' + ('0' + hi).slice(-2) + ' — ' + STOPS[hi].name;
+            label.style.opacity = '1';
+          } else label.style.opacity = '0';
+        }
+        d.body.style.cursor = hi > 0 ? 'pointer' : '';
+      }
+
+      stopHUD();
+      renderer.render(scene, cam);
+    }
+    requestAnimationFrame(frame);
+    return true;
+  }
+
+  /* ── motionless path ── reveal everything if motion is off or the
+     animation libs didn't fully load (e.g. ScrollTrigger 404'd on its own).
+     The 3D journey, if it built, keeps scrubbing on scroll independently. ── */
+  if (!hasGSAP || !hasST || reduce) {
+    root.classList.remove('js');
+    return;
+  }
+
+  /* ── GSAP choreography ── */
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.addEventListener('refresh', cacheMids);
+
+  var intro = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.85 } });
+  if (glOK) intro.to('#gl', { opacity: 1, duration: 1.4, ease: 'power2.out' }, 0);
+  intro.to('.hero .eyebrow', { autoAlpha: 1, y: 0, duration: 0.6 }, 0.1);
+  gsap.set('.hero h1', { autoAlpha: 1 });
+  intro.from('.ch', { yPercent: 120, rotate: 3, duration: 1.0, ease: 'power4.out', stagger: 0.06 }, 0.18)
+       .to('.hero .tagline', { autoAlpha: 1, y: 0 }, 0.55)
+       .to('.minicard', { autoAlpha: 1, y: 0 }, 0.72)
+       .to('.hero .cta .btn', { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.6 }, 0.86)
+       .to('.figchip, .scrollcue', { autoAlpha: 1, y: 0, duration: 0.6 }, 1.08);
+  gsap.to('.scrollcue svg', { y: 4, repeat: -1, yoyo: true, duration: 0.9, ease: 'sine.inOut' });
+
+  gsap.to('#routehud', {
+    autoAlpha: 1, duration: 0.5,
+    scrollTrigger: { trigger: '#about', start: 'top 85%', toggleActions: 'play none none reverse' }
+  });
+
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate: function (self) {
+      d.getElementById('pbar').style.transform = 'scaleX(' + self.progress + ')';
+    }
+  });
+
+  gsap.utils.toArray('.stop .card').forEach(function (cardEl) {
+    gsap.to(cardEl, {
+      autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: cardEl, start: 'top 78%' }
+    });
+  });
+
+  gsap.utils.toArray('.count').forEach(function (el) {
+    var target = parseInt(el.getAttribute('data-to'), 10) || 0;
+    var proxy = { v: 0 };
+    gsap.to(proxy, {
+      v: target, duration: 1.6, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' },
+      onUpdate: function () { el.textContent = Math.round(proxy.v); },
+      onComplete: function () { el.textContent = String(target); }
+    });
+  });
+
+  gsap.matchMedia().add('(hover: hover) and (pointer: fine)', function () {
+    var gx = gsap.quickTo('#curGlow', 'x', { duration: 0.45, ease: 'power3.out' });
+    var gy = gsap.quickTo('#curGlow', 'y', { duration: 0.45, ease: 'power3.out' });
+    var dx = gsap.quickTo('#curDot',  'x', { duration: 0.12, ease: 'power2.out' });
+    var dy = gsap.quickTo('#curDot',  'y', { duration: 0.12, ease: 'power2.out' });
+    var lx = gsap.quickTo('#curLabel','x', { duration: 0.3,  ease: 'power3.out' });
+    var ly = gsap.quickTo('#curLabel','y', { duration: 0.3,  ease: 'power3.out' });
+    window.addEventListener('pointermove', function (e) {
+      gx(e.clientX); gy(e.clientY);
+      dx(e.clientX); dy(e.clientY);
+      lx(e.clientX + 18); ly(e.clientY + 18);
+    }, { passive: true });
+    d.addEventListener('pointerover', function (e) {
+      if (e.target.closest && e.target.closest('a,button')) {
+        gsap.to('#curGlow', { scale: 1.55, duration: 0.3 });
+        gsap.to('#curDot',  { scale: 2.2,  duration: 0.3 });
+      }
+    });
+    d.addEventListener('pointerout', function (e) {
+      if (e.target.closest && e.target.closest('a,button')) {
+        gsap.to('#curGlow', { scale: 1, duration: 0.3 });
+        gsap.to('#curDot',  { scale: 1, duration: 0.3 });
+      }
+    });
+    gsap.utils.toArray('.btn').forEach(function (b) {
+      var qx = gsap.quickTo(b, 'x', { duration: 0.35, ease: 'power3.out' });
+      var qy = gsap.quickTo(b, 'y', { duration: 0.35, ease: 'power3.out' });
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        qx((e.clientX - r.left - r.width / 2) * 0.22);
+        qy((e.clientY - r.top - r.height / 2) * 0.32);
+      });
+      b.addEventListener('pointerleave', function () { qx(0); qy(0); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
